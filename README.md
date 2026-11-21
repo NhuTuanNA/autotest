@@ -132,7 +132,7 @@ Import:
 exercises/postman/Automation-Learning.postman_collection.json
 ```
 
-Có sẵn GET/POST và assertion mẫu.
+Có sẵn GET/POST và assertion mẫu. Học tiếp với **[Buổi 16 — Auto test API với Postman](course/16-postman-api-automation.md)** và [collection thực hành Collection Runner](exercises/postman/Automation-API-Runner.postman_collection.json).
 
 ### JavaScript
 

@@ -51,3 +51,7 @@ Viết thêm assertion:
 1. Assertion là gì?
 2. Test PASS nghĩa là gì?
 3. Nếu status đúng nhưng body sai thì test nên PASS hay FAIL?
+
+## Học tiếp
+
+[Buổi 16 — Auto test API với Postman](16-postman-api-automation.md) hướng dẫn nối request bằng biến collection và chạy cả bộ assertion với Collection Runner.
