@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "JavaScript + Postman",
+    "description": "Buổi 05–06 • Mở từng request, chọn Send và đọc Test Results. Các TODO nằm trong Scripts → Post-response. Không cần environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "05A - GET Post 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Mẫu có 2 test. Viết thêm 2 test, đổi URL sang /posts/2 rồi khôi phục."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Đúng bài viết số 1\", function () {",
+              "  const post = pm.response.json();",
+              "  pm.expect(post.id).to.eql(1);",
+              "});",
+              "",
+              "// TODO: Kiểm tra userId và sự tồn tại của title."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05B - POST Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"bank transfer\",\n  \"body\": \"first API test\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Mẫu có 2 test. Thay dữ liệu raw JSON rồi viết thêm 3 test."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Tạo bài viết trả HTTP 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const sent = JSON.parse(pm.request.body.raw);",
+              "const created = pm.response.json();",
+              "",
+              "pm.test(\"Trả lại đúng tiêu đề đã gửi\", function () {",
+              "  pm.expect(created.title).to.eql(sent.title);",
+              "});",
+              "",
+              "// TODO: So sánh userId, body và kiểm tra sự tồn tại của id."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06A - Todo 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "todos",
+            "1"
+          ]
+        },
+        "description": "Mẫu có 4 test. Quan sát Console và thử thay boolean false bằng chuỗi \"false\"."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const expectedId = 1;",
+              "const expectedCompleted = false;",
+              "",
+              "function isValidTitle(title) {",
+              "  return typeof title === \"string\" && title.trim().length > 0;",
+              "}",
+              "",
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const todo = pm.response.json();",
+              "if (todo.completed === expectedCompleted) {",
+              "  console.log(\"Trạng thái đúng như dự kiến\");",
+              "} else {",
+              "  console.log(\"Sai trạng thái\", expectedCompleted, todo.completed);",
+              "}",
+              "",
+              "pm.test(\"Đúng mã công việc\", function () {",
+              "  pm.expect(todo.id).to.eql(expectedId);",
+              "});",
+              "",
+              "pm.test(\"Đúng trạng thái hoàn thành\", function () {",
+              "  pm.expect(todo.completed).to.eql(expectedCompleted);",
+              "});",
+              "",
+              "pm.test(\"Tiêu đề có nội dung\", function () {",
+              "  pm.expect(isValidTitle(todo.title)).to.eql(true);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06B - Todo 4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos/4",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "todos",
+            "4"
+          ]
+        },
+        "description": "Mẫu có 1 test. Todo 4 thuộc người dùng 1 và đã hoàn thành. Hãy tự bổ sung 4 test."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// TODO: Viết test cho id, completed, title và userId."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}
