@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "JavaScript + Postman",
+    "description": "Buổi 05–07 • Mở từng request, chọn Send và đọc Test Results. Các TODO nằm trong Scripts → Post-response. Không cần environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "05A - GET Post 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Mẫu có 2 test. Viết thêm 2 test, đổi URL sang /posts/2 rồi khôi phục."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Đúng bài viết số 1\", function () {",
+              "  const post = pm.response.json();",
+              "  pm.expect(post.id).to.eql(1);",
+              "});",
+              "",
+              "// TODO: Kiểm tra userId và sự tồn tại của title."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05B - POST Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"bank transfer\",\n  \"body\": \"first API test\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Mẫu có 2 test. Thay dữ liệu raw JSON rồi viết thêm 3 test."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Tạo bài viết trả HTTP 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const sent = JSON.parse(pm.request.body.raw);",
+              "const created = pm.response.json();",
+              "",
+              "pm.test(\"Trả lại đúng tiêu đề đã gửi\", function () {",
+              "  pm.expect(created.title).to.eql(sent.title);",
+              "});",
+              "",
+              "// TODO: So sánh userId, body và kiểm tra sự tồn tại của id."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06A - Todo 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "todos",
+            "1"
+          ]
+        },
+        "description": "Mẫu có 4 test. Quan sát Console và thử thay boolean false bằng chuỗi \"false\"."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const expectedId = 1;",
+              "const expectedCompleted = false;",
+              "",
+              "function isValidTitle(title) {",
+              "  return typeof title === \"string\" && title.trim().length > 0;",
+              "}",
+              "",
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const todo = pm.response.json();",
+              "if (todo.completed === expectedCompleted) {",
+              "  console.log(\"Trạng thái đúng như dự kiến\");",
+              "} else {",
+              "  console.log(\"Sai trạng thái\", expectedCompleted, todo.completed);",
+              "}",
+              "",
+              "pm.test(\"Đúng mã công việc\", function () {",
+              "  pm.expect(todo.id).to.eql(expectedId);",
+              "});",
+              "",
+              "pm.test(\"Đúng trạng thái hoàn thành\", function () {",
+              "  pm.expect(todo.completed).to.eql(expectedCompleted);",
+              "});",
+              "",
+              "pm.test(\"Tiêu đề có nội dung\", function () {",
+              "  pm.expect(isValidTitle(todo.title)).to.eql(true);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06B - Todo 4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos/4",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "todos",
+            "4"
+          ]
+        },
+        "description": "Mẫu có 1 test. Todo 4 thuộc người dùng 1 và đã hoàn thành. Hãy tự bổ sung 4 test."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// TODO: Viết test cho id, completed, title và userId."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07A - Todos of user 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/todos?userId=1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "todos"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Mẫu for...of. Với 20 Todo, dự kiến 22 PASS. Thử mô phỏng một dòng sai userId và một danh sách rỗng, sau đó khôi phục dữ liệu từ response."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const todos = pm.response.json();",
+              "const expectedUserId = 1;",
+              "",
+              "pm.test(\"Người dùng mẫu có danh sách công việc\", function () {",
+              "  pm.expect(Array.isArray(todos)).to.eql(true);",
+              "  pm.expect(todos.length > 0).to.eql(true);",
+              "});",
+              "",
+              "if (Array.isArray(todos)) {",
+              "  for (const todo of todos) {",
+              "    pm.test(\"Todo \" + todo.id + \" thuộc đúng người dùng\", function () {",
+              "      pm.expect(todo.userId).to.eql(expectedUserId);",
+              "    });",
+              "  }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07B - Comments of post 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1/comments",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1",
+            "comments"
+          ]
+        },
+        "description": "Bài tự làm. Ban đầu có 2 PASS. Viết thêm hai test cho mỗi bình luận để có 12 PASS với 5 bình luận mẫu."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const comments = pm.response.json();",
+              "",
+              "pm.test(\"Bài viết mẫu có danh sách bình luận\", function () {",
+              "  pm.expect(Array.isArray(comments)).to.eql(true);",
+              "  pm.expect(comments.length > 0).to.eql(true);",
+              "});",
+              "",
+              "// TODO: Dùng for để duyệt comments và đặt tên test theo số thứ tự dòng.",
+              "// Mỗi bình luận có hai test riêng cho postId bằng 1 và body có nội dung."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07C - Post 2 by field",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/2",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "2"
+          ]
+        },
+        "description": "Bài test theo dữ liệu. Bắt đầu với 3 PASS. Thêm một dòng vào checks để kiểm tra title bằng \"qui est esse\" và đạt 4 PASS."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const post = pm.response.json();",
+              "const checks = [",
+              "  { field: \"id\", expected: 2 },",
+              "  { field: \"userId\", expected: 1 }",
+              "];",
+              "",
+              "for (const check of checks) {",
+              "  pm.test(\"Đúng trường \" + check.field, function () {",
+              "    pm.expect(post[check.field]).to.eql(check.expected);",
+              "  });",
+              "}",
+              "",
+              "// TODO: Thêm trường title vào mảng checks ở trên, giữ nguyên vòng lặp."
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

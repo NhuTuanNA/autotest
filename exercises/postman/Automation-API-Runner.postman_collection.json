@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Automation API Runner",
+    "description": "Buổi 16: truyền ID giữa các request và chạy kiểm thử API với Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://jsonplaceholder.typicode.com"
+    },
+    {
+      "key": "samplePostId",
+      "value": "1"
+    },
+    {
+      "key": "postId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Get a post",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"postId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedPostId = Number(pm.collectionVariables.get(\"samplePostId\"));",
+              "",
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Post ID matches samplePostId\", function () {",
+              "    const post = pm.response.json();",
+              "    pm.expect(post.id).to.eql(expectedPostId);",
+              "});",
+              "",
+              "pm.test(\"Post title is a non-empty string\", function () {",
+              "    const post = pm.response.json();",
+              "    pm.expect(post.title).to.be.a(\"string\");",
+              "    pm.expect(post.title.trim()).to.not.equal(\"\");",
+              "});",
+              "",
+              "if (pm.response.code === 200) {",
+              "    const post = pm.response.json();",
+              "    if (post.id === expectedPostId) {",
+              "        pm.collectionVariables.set(\"postId\", post.id);",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{samplePostId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{samplePostId}}"
+          ]
+        },
+        "description": "Lấy bài viết và lưu ID để request 02 sử dụng."
+      }
+    },
+    {
+      "name": "02 - Get post comments",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"postId\")) {",
+              "    console.warn(\"Chạy request 01 thành công trước để lấy postId.\");",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedPostId = Number(pm.collectionVariables.get(\"postId\"));",
+              "",
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Comments is a non-empty array\", function () {",
+              "    const comments = pm.response.json();",
+              "    pm.expect(comments).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"All comments belong to this post\", function () {",
+              "    const comments = pm.response.json();",
+              "    pm.expect(comments.every(function (comment) {",
+              "        return comment.postId === expectedPostId;",
+              "    })).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}/comments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}",
+            "comments"
+          ]
+        },
+        "description": "Chạy sau request 01 để đọc bình luận của bài viết vừa lấy."
+      }
+    },
+    {
+      "name": "03 - Get a missing post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing post returns HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "999999"
+          ]
+        },
+        "description": "Case bài viết không tồn tại. Kỳ vọng HTTP 404."
+      }
+    }
+  ]
+}
