@@ -132,7 +132,7 @@ pm.test("Có mã bài viết", function () {
 
 </details>
 
-## 5. Tự kiểm tra (5 phút)
+## 5. Kinh nghiệm (5 phút)
 
 | Dấu hiệu | Việc cần kiểm tra |
 | --- | --- |
