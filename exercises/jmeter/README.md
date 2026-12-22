@@ -2,9 +2,20 @@
 
 [Khóa học 10 buổi](../../course/jmeter/README.md) · [Cài JMeter](../../course/jmeter/01-setup.md) · [Phiếu báo cáo](../../course/jmeter/report.md)
 
+## Kết nối máy chủ lớp qua VPN
+
+> Bank Lab ready at http://100.106.186.86:18080/health
+
+Kết nối VPN của lớp rồi mở [health](http://100.106.186.86:18080/health) trên máy học viên. Nếu lớp dùng [Tailscale](https://tailscale.com/download), cài ứng dụng và đăng nhập tài khoản được cấp quyền truy cập. Chỉ dùng server khi nhận được status UP. Trong thư mục `exercises/jmeter`, chạy `node run.js smoke 100.106.186.86` để kiểm tra. Với các plan trong solutions, dùng `jmeter -Jhost=100.106.186.86` để mở GUI.
+
+Nếu không có quyền VPN hoặc gặp lỗi kết nối, làm theo phần dưới để chạy trên máy cá nhân.
+
 ## Chạy nhanh trên một máy
 
-Cần Node.js 22+ và JMeter 5.6.3 trong PATH của máy chạy test. Server chỉ cần Node.js. Không cần npm install. Mở hai terminal ở thư mục gốc repo.
+1. [Tải ZIP nhánh course-v1](https://github.com/NhuTuanNA/autotest/archive/refs/heads/course-v1.zip) rồi giải nén toàn bộ. Giữ `bank.js` và `network.js` trong cùng thư mục.
+2. [Cài Node.js LTS](https://nodejs.org/en/download) phiên bản 22 trở lên. Mở terminal mới và kiểm tra bằng `node -v`. Server chỉ cần Node.js, không cần npm install.
+3. Trên máy chạy test, [cài Java và JMeter](../../course/jmeter/01-setup.md) và thêm thư mục bin của JMeter vào PATH.
+4. Mở hai terminal ở thư mục gốc repo. Nếu bản ZIP giải nén có nhiều lớp thư mục, chọn thư mục chứa cả `course` và `exercises`.
 
 ```bash
 # Terminal 1
@@ -47,7 +58,7 @@ Script chép bank.js và network.js vào `~/Library/Application Support/local.au
 - Máy phải thức, còn phiên đăng nhập và có địa chỉ đã chọn. Nếu IP thay đổi, chạy lại với IP mới. Login agent không bảo đảm phục vụ lúc máy ngủ hoặc trước đăng nhập.
 - Nếu không lên, xem `error.log` trong thư mục trên. Khi server lên ở Mac mà máy học viên chưa thấy, kiểm IP, VPN, quyền truy cập giữa hai máy và firewall cổng TCP 18080. Không tắt toàn bộ firewall.
 
-**Từ máy học viên** — Kiểm `http://192.168.1.20:18080/health` bằng trình duyệt trước. Kết quả cần có status UP. Terminal ở `exercises/jmeter`:
+**Từ máy học viên trong mạng LAN minh họa** — Các lệnh dưới đây chỉ áp dụng cho ví dụ LAN ở trên. Nếu học qua VPN của lớp, dùng `100.106.186.86` thay cho IP minh họa. Mở terminal ở `exercises/jmeter`.
 
 ```bash
 node run.js smoke 192.168.1.20

@@ -1,10 +1,10 @@
-# Giai đoạn 2 — 2 đến 4 tuần đào sâu
+# Buổi 04 — Lộ trình tự làm dự án trong 2–4 tuần
 
-Sau 14 buổi, chuyển từ **bắt chước** sang **tự làm**.
+Sau [bài tổng hợp](03-final-challenge.md), chuyển từ **bắt chước** sang **tự làm**.
 
 ## Tuần 3 — JavaScript + API sâu hơn
 
-Bắt đầu phần thực hành API với [Buổi 16 — Auto test API với Postman](postman/16-postman-api-automation.md) để nối request bằng biến collection và chạy cả bộ test.
+Bắt đầu phần thực hành API với [Postman 07 — Auto test API với Postman](../postman/07-postman-api-automation.md) để nối request bằng biến collection và chạy cả bộ test.
 - async/await trực quan
 - destructuring cơ bản
 - array methods cần thiết

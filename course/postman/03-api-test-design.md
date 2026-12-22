@@ -1,4 +1,4 @@
-# Buổi 04 — Thiết kế API Test Case
+# Buổi 03 — Thiết kế API Test Case
 
 ## Mục tiêu
 - Chuyển requirement thành test scenarios.

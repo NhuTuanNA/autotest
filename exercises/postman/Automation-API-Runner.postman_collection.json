@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Automation API Runner",
-    "description": "Buổi 16: truyền ID giữa các request và chạy kiểm thử API với Collection Runner.",
+    "description": "Postman 07: truyền ID giữa các request và chạy kiểm thử API với Collection Runner.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

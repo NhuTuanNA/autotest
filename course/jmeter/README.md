@@ -2,9 +2,17 @@
 
 **Ticket QA-17** — Sau khi đổi cách truy vấn lịch sử giao dịch, đội sản phẩm hỏi liệu bản mới còn đáp ứng giờ cao điểm. Bạn phải chứng minh dữ liệu trả về đúng, dựng tải theo hành vi khách hàng và đưa khuyến nghị phát hành có số liệu.
 
-Dành cho manual tester. Cần biết mở terminal, đọc JSON và HTTP cơ bản. Nếu mới hoàn toàn, đọc [Buổi 02](../postman/02-api-http.md) và [Buổi 05](../postman/05-postman-assertion.md). Có thể học độc lập với Playwright. [Buổi 16](../postman/16-postman-api-automation.md) giúp bạn nhìn ra cách nối request tương tự Postman. Không cần viết Java.
+Dành cho manual tester. Cần biết mở terminal, đọc JSON và HTTP cơ bản. Nếu mới hoàn toàn, đọc [Postman 01](../postman/01-api-http.md) và [Postman 04](../postman/04-postman-assertion.md). Có thể học độc lập với Playwright. [Postman 07](../postman/07-postman-api-automation.md) giúp bạn nhìn ra cách nối request tương tự Postman. Không cần viết Java.
 
 **Bắt đầu** → [Bài 01](01-setup.md) · [Bộ lab và cách chạy server](../../exercises/jmeter/README.md) · [Phiếu bàn giao](report.md)
+
+## Bank Lab của lớp
+
+> Bank Lab ready at http://100.106.186.86:18080/health
+
+Mở [trang kiểm tra kết nối](http://100.106.186.86:18080/health) từ máy học viên sau khi kết nối VPN của lớp. Nếu thấy `"status":"UP"`, bạn có thể dùng server chung. [Tải Tailscale](https://tailscale.com/download) nếu lớp dùng Tailscale và bạn đã được cấp quyền.
+
+**Không kết nối được?** [Tải bộ lab](https://github.com/NhuTuanNA/autotest/archive/refs/heads/course-v1.zip), [cài Node.js LTS](https://nodejs.org/en/download) rồi [tự chạy Bank Lab trên máy cá nhân](../../exercises/jmeter/README.md#chạy-nhanh-trên-một-máy). Cách này không cần VPN. [Bài 01](01-setup.md) hướng dẫn cài JMeter và chọn đúng IP.
 
 ## Chọn phép thử theo câu hỏi
 

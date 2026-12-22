@@ -1,4 +1,4 @@
-# Buổi 10 — Locator
+# Buổi 03 — Locator
 
 ## Mục tiêu
 - Hiểu locator là cách tìm element.

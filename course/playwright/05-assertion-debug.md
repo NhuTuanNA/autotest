@@ -1,4 +1,4 @@
-# Buổi 12 — Assertion và Debug
+# Buổi 05 — Assertion và Debug
 
 ## Mục tiêu
 - Hiểu Expected vs Actual.

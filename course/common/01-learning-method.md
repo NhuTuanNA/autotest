@@ -1,4 +1,4 @@
-# Buổi 00 — Cách học và dùng AI
+# Buổi 01 — Cách học và dùng AI
 
 ## Mục tiêu
 - Hiểu cách học theo vòng xoắn ốc.

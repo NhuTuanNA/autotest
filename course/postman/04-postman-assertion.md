@@ -1,13 +1,13 @@
-# Buổi 05 — Viết assertion bằng JavaScript trong Postman
+# Buổi 04 — Viết assertion bằng JavaScript trong Postman
 
-**70 phút** · Dùng lại hai API của [Buổi 03](03-postman-basic.md). Sau buổi này, bạn có thể biến từng dòng expected result thành một test, đọc lý do FAIL và tự kiểm tra dữ liệu gửi lên bằng POST.
+**70 phút** · Dùng lại hai API của [Buổi 02](02-postman-basic.md). Sau buổi này, bạn có thể biến từng dòng expected result thành một test, đọc lý do FAIL và tự kiểm tra dữ liệu gửi lên bằng POST.
 
 **Tình huống.** Bạn yêu cầu bài viết số 1. API trả HTTP 200 nhưng lại gửi bài số 2. Nếu chỉ nhìn status, bạn sẽ bỏ sót lỗi nào? Hãy viết test để lần sau Postman tự phát hiện.
 
 ## 1. Gửi request và đối chiếu bằng mắt (10 phút)
 
-1. Tải [JavaScript-Postman.postman_collection.json](../../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file** trên GitHub. Trong Postman, chọn **Import** và mở file. Bài này dùng collection **JavaScript + Postman**, tách riêng để giữ nguyên bài tập Buổi 03.
-2. Mở **05A - GET Post 1** rồi bấm **Send**. Xem status, sau đó mở **Body**. Đối chiếu từng dòng trong bảng trước khi xem kết quả tự động.
+1. Tải [JavaScript-Postman.postman_collection.json](../../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file** trên GitHub. Trong Postman, chọn **Import** và mở file. Bài này dùng collection **JavaScript + Postman**, tách riêng để giữ nguyên bài tập Buổi 02.
+2. Mở **04A - GET Post 1** rồi bấm **Send**. Xem status, sau đó mở **Body**. Đối chiếu từng dòng trong bảng trước khi xem kết quả tự động.
 3. Mở **Test Results**. Bạn sẽ thấy **2 PASS** đầu tiên. Chọn **Scripts → Post-response** để xem JavaScript đã chạy sau khi nhận response. Giao diện cũ gọi phần này là **Tests**.
 
 | Yêu cầu cho `GET https://jsonplaceholder.typicode.com/posts/1` | Xem ở đâu? | Expected | Script mẫu |
@@ -68,7 +68,7 @@ pm.test("Có trường title", function () {
 });
 ```
 
-Một trường `title` có giá trị `""` hoặc `null` vẫn tồn tại. Sang Buổi 06, bạn sẽ viết hàm phát hiện cả trường hợp tiêu đề chỉ chứa khoảng trắng.
+Một trường `title` có giá trị `""` hoặc `null` vẫn tồn tại. Sang Buổi 05, bạn sẽ viết hàm phát hiện cả trường hợp tiêu đề chỉ chứa khoảng trắng.
 
 </details>
 
@@ -76,7 +76,7 @@ Một trường `title` có giá trị `""` hoặc `null` vẫn tồn tại. San
 
 ## 4. Tự làm với POST và dữ liệu thay đổi (20 phút)
 
-Mở **05B - POST Post**. Trong **Body → raw → JSON**, kiểm tra dữ liệu gửi đến `POST https://jsonplaceholder.typicode.com/posts`.
+Mở **04B - POST Post**. Trong **Body → raw → JSON**, kiểm tra dữ liệu gửi đến `POST https://jsonplaceholder.typicode.com/posts`.
 
 ```json
 {
@@ -88,7 +88,7 @@ Mở **05B - POST Post**. Trong **Body → raw → JSON**, kiểm tra dữ liệ
 
 Đây là bài viết có tiêu đề “bank transfer”. JSONPlaceholder mô phỏng việc tạo bài viết và trả HTTP 201. Dữ liệu mới không được lưu lâu dài nên không dùng GET tiếp theo để chứng minh POST đã lưu.
 
-**Bài toán.** Mỗi lần đổi tiêu đề, bạn có muốn sửa cả script? Với yêu cầu API trả lại đúng dữ liệu đã gửi, hãy lấy expected từ request. Script của 05B đã có phần sau.
+**Bài toán.** Mỗi lần đổi tiêu đề, bạn có muốn sửa cả script? Với yêu cầu API trả lại đúng dữ liệu đã gửi, hãy lấy expected từ request. Script của 04B đã có phần sau.
 
 ```javascript
 pm.test("Tạo bài viết trả HTTP 201", function () {
@@ -114,7 +114,7 @@ pm.test("Trả lại đúng tiêu đề đã gửi", function () {
 3. Trong test nội dung, cố tình so `created.body` với `sent.title`. Kỳ vọng **4 PASS, 1 FAIL**. Ghi lại hai giá trị khác nhau, sửa đúng trường rồi gửi lại.
 
 <details>
-<summary>Đối chiếu ba test cần thêm vào cuối 05B</summary>
+<summary>Đối chiếu ba test cần thêm vào cuối 04B</summary>
 
 ```javascript
 pm.test("Đúng người tạo", function () {
@@ -138,7 +138,7 @@ pm.test("Có mã bài viết", function () {
 | --- | --- |
 | Không thấy dòng test nào | Mở đúng request, kiểm tra **Post-response**, lưu rồi Send. Xem Console nếu có lỗi cú pháp. |
 | `post is not defined` | Biến có nằm trong một hàm khác không? Xem lại phạm vi biến ở mục 2. |
-| Lỗi `JSON.parse` ở 05B | Kiểm tra Body → raw → JSON, dấu phẩy, dấu ngoặc kép và Content-Type `application/json`. |
+| Lỗi `JSON.parse` ở 04B | Kiểm tra Body → raw → JSON, dấu phẩy, dấu ngoặc kép và Content-Type `application/json`. |
 | Status đúng nhưng thiếu test body | Xem response có phải JSON không. Lỗi khi đọc JSON ngoài `pm.test` có thể làm dừng các dòng tiếp theo. |
 
 **Prompt AI**
@@ -154,9 +154,9 @@ pm.test("Có mã bài viết", function () {
 **Checklist**
 
 - [ ] Tự viết lại được test status và test một trường JSON.
-- [ ] Gây lỗi, đọc đúng actual/expected và đưa 05A về 4 PASS, 05B về 5 PASS.
+- [ ] Gây lỗi, đọc đúng actual/expected và đưa 04A về 4 PASS, 04B về 5 PASS.
 - [ ] Giải thích được khác biệt giữa trường tồn tại và trường có nội dung hợp lệ.
 
-**Học tiếp** · [Buổi 06 — JavaScript I](06-javascript-1.md) · [Buổi 16 — Collection Runner](16-postman-api-automation.md)
+**Học tiếp** · [Buổi 05 — JavaScript I](05-javascript-1.md) · [Buổi 07 — Collection Runner](07-postman-api-automation.md)
 
 **Tài liệu** · [Video tham khảo](https://www.youtube.com/watch?v=E-GD4jK5fIQ) · [Postman test scripts](https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/) · [JSONPlaceholder Guide](https://jsonplaceholder.typicode.com/guide/)

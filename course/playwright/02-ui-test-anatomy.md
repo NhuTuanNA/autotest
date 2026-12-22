@@ -1,4 +1,4 @@
-# Buổi 09 — Cấu trúc một UI Automation Test
+# Buổi 02 — Cấu trúc một UI Automation Test
 
 ## Mục tiêu
 - Đọc được một test đơn giản.

@@ -1,4 +1,4 @@
-# Buổi 08 — Playwright và test đầu tiên
+# Buổi 01 — Playwright và test đầu tiên
 
 ## Mục tiêu
 - Hiểu Playwright dùng để làm gì.

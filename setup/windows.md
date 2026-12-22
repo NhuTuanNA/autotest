@@ -164,13 +164,13 @@ Nếu Node/npm báo `[OK]` thì tiếp tục.
 Tạo file hoặc dùng file:
 
 ```text
-exercises/javascript/session-06/hello.js
+exercises/javascript/session-05/hello.js
 ```
 
 Chạy:
 
 ```powershell
-node exercises\javascript\session-06\hello.js
+node exercises\javascript\session-05\hello.js
 ```
 
 Expected:

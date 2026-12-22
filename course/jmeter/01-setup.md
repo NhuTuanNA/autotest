@@ -27,16 +27,35 @@ jmeter -v
 
 ## 2. Chọn đúng một môi trường (10 phút)
 
-- **Tự chạy** — Từ thư mục `exercises/jmeter` chạy `node bank.js`. Giữ cửa sổ đó mở. Mở [health](http://127.0.0.1:18080/health). Dùng cửa sổ thứ hai cho JMeter, nhớ thiết lập lại PATH. Ctrl+C ở cửa sổ server để dừng.
-- **Server lớp học** — Xin IP riêng từ người phụ trách. Mở `http://IP:18080/health`. Không bật thêm server local. [Xem cách cấu hình LAN/VPN](../../exercises/jmeter/README.md).
+### A. Dùng máy chủ của lớp
 
-Kỳ vọng `{"status":"UP","mode":"normal"}`. Nếu là slow hoặc drift thì ghi nhận chế độ trước khi so sánh. Các bài sau mặc định chạy local. Máy học viên dùng server chung cần thêm IP cuối mỗi lệnh `node run.js`.
+> Bank Lab ready at http://100.106.186.86:18080/health
+
+1. Kết nối VPN của lớp. Nếu dùng Tailscale, [tải ứng dụng tại đây](https://tailscale.com/download), đăng nhập bằng tài khoản được cấp quyền và kết nối mạng của lớp. Cài ứng dụng riêng lẻ chưa cấp quyền truy cập máy chủ.
+2. Mở [trang health](http://100.106.186.86:18080/health) trên máy của bạn. Khi server ở chế độ thường, trình duyệt trả về `{"status":"UP","mode":"normal"}`. Nếu mode là slow hoặc drift, hãy ghi lại trước khi đo.
+3. Khi chạy các bài sau, thêm IP ở cuối lệnh, ví dụ `node run.js smoke 100.106.186.86`. Chỉ chạy tải khi đến lượt nhóm của bạn.
+
+### B. Tự chạy nếu chưa vào được máy chủ
+
+Không cần VPN. Dùng [Node.js LTS](https://nodejs.org/en/download) phiên bản 22 trở lên và [bộ bài tập course-v1](https://github.com/NhuTuanNA/autotest/archive/refs/heads/course-v1.zip) đã giải nén ở bước 1. Tại thư mục gốc repo, mở terminal riêng và chạy:
+
+```bash
+cd exercises/jmeter
+node bank.js
+```
+
+Giữ cửa sổ này mở. Kiểm tra [health trên máy cá nhân](http://127.0.0.1:18080/health). Khi thấy `"status":"UP"`, dùng cửa sổ đã thiết lập PATH ở bước 1 để chạy JMeter. Các lệnh `node run.js` mặc định dùng localhost khi bỏ IP. Nhấn Ctrl+C tại cửa sổ server khi học xong. [Xem hướng dẫn Bank Lab](../../exercises/jmeter/README.md).
+
+| Cách chạy | Server Name or IP | Kiểm tra bằng CLI từ thư mục exercises/jmeter |
+|---|---|---|
+| VPN của lớp | `100.106.186.86` | `node run.js smoke 100.106.186.86` |
+| Trên máy cá nhân | `127.0.0.1` | `node run.js smoke` |
 
 ## 3. Dựng bằng tay (20 phút)
 
 1. Chạy `jmeter` (Windows có thể mở `bin/jmeter.bat`). Chọn **File → New**. Test Plan là file mô tả toàn bộ phép thử.
 2. Chuột phải Test Plan → **Add → Threads (Users) → Thread Group**. Điền Number of Threads = 1, Ramp-up Period = 1 giây, Loop Count = 1. Đây là một người ảo thực hiện một lượt.
-3. Chuột phải Thread Group → **Add → Sampler → HTTP Request**. Đặt tên Health, Protocol `http`, Server Name or IP `127.0.0.1` hoặc IP lớp, Port `18080`, Method GET, Path `/health`. Không dán cả URL vào ô Server.
+3. Chuột phải Thread Group → **Add → Sampler → HTTP Request**. Đặt tên Health, Protocol `http`, Server Name or IP `100.106.186.86` (VPN lớp) hoặc `127.0.0.1` (tự chạy), Port `18080`, Method GET, Path `/health`. Không dán cả URL vào ô Server.
 4. Chuột phải Thread Group → **Add → Listener → View Results Tree**. Tạo thư mục `my-work` ngang hàng với `solutions`, lưu thành `my-work/first.jmx`. Bấm nút tam giác xanh **Start**.
 5. Chọn dòng Health. **Sampler result** cho biết mã HTTP và Load time. **Request** cho biết địa chỉ vừa gọi. **Response data** chứa JSON. Chụp một mẫu 200, status UP.
 

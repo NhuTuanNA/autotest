@@ -1,4 +1,4 @@
-# Buổi 14 — Final Challenge + Mock Interview
+# Buổi 03 — Final Challenge + Mock Interview
 
 ## Mục tiêu
 - Tự làm mà không xem tutorial.

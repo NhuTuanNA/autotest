@@ -24,7 +24,7 @@ Mở [history.jmx](../../exercises/jmeter/solutions/history.jmx) trong GUI, ch�
 
 ## 3. Chạy thật (20 phút)
 
-Từ `exercises/jmeter`, server ở chế độ normal. Khi dùng chung, thay lệnh đầu bằng `node run.js smoke IP_CUA_LOP` và tương tự cho các lượt khác.
+Từ `exercises/jmeter`, server ở chế độ normal. Khi dùng chung, thay lệnh đầu bằng `node run.js smoke 100.106.186.86` và tương tự cho các lượt khác.
 
 ```bash
 node run.js smoke
@@ -33,7 +33,7 @@ node run.js baseline
 
 Smoke phải có hai dòng kết quả, mỗi nhãn đúng 1 mẫu và errors = 0. Nếu sai thì dừng để sửa. Baseline chạy 1 người 60 giây. Công cụ tạo thư mục mới dưới `results` cho từng lượt. Mở `html/index.html`, tìm Statistics, chụp dòng 02 History. Đối chiếu `run.txt`, `samples.jtl` và `jmeter.log`.
 
-**Tự gõ lệnh gốc** — Sau smoke, thư mục results đã có. Dùng tên mới mỗi lần. Với máy khác, thêm `-Jhost=IP_CUA_LOP`.
+**Tự gõ lệnh gốc** — Sau smoke, thư mục results đã có. Dùng tên mới mỗi lần. Với máy khác, thêm `-Jhost=100.106.186.86`.
 
 ```bash
 jmeter -n -t solutions/history.jmx -Jusers=1 -Jramp=1 -Jloops=-1 -Jseconds=60 -Jthink=300 -Jsize=10 -l results/base01.jtl -j results/base01.log -e -o results/base01-html

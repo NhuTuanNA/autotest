@@ -1,6 +1,6 @@
-# Buổi 16 — Auto test API với Postman Collection Runner
+# Buổi 07 — Auto test API với Postman Collection Runner
 
-**Thời lượng:** 60–90 phút. Học sau [Buổi 05](05-postman-assertion.md). Phần JavaScript trong [Buổi 06](06-javascript-1.md) và [Buổi 07](07-javascript-2.md) giúp bạn đọc script dễ hơn.
+**Thời lượng:** 60–90 phút. Học sau [Buổi 04](04-postman-assertion.md). Phần JavaScript trong [Buổi 05](05-javascript-1.md) và [Buổi 06](06-javascript-2.md) giúp bạn đọc script dễ hơn.
 
 ## Mục tiêu
 
@@ -10,7 +10,7 @@
 
 ## Chuẩn bị
 
-1. Tải [collection của Buổi 16](../../exercises/postman/Automation-API-Runner.postman_collection.json) bằng nút **Download raw file** trên GitHub.
+1. Tải [collection của Buổi 07](../../exercises/postman/Automation-API-Runner.postman_collection.json) bằng nút **Download raw file** trên GitHub.
 2. Trong Postman, chọn **Import** và mở file JSON. Collection mới có tên **Automation API Runner**.
 3. Chọn **No environment**. Trong tab **Variables** của collection, xem biến `baseUrl` và `samplePostId`. Giá trị mặc định lần lượt là `https://jsonplaceholder.typicode.com` và `1`. Biến `postId` sẽ được script điền khi chạy.
 

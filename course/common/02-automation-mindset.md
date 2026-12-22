@@ -1,4 +1,4 @@
-# Buổi 01 — Automation Testing Mindset
+# Buổi 02 — Automation Testing Mindset
 
 ## Mục tiêu
 - Hiểu Automation Testing là gì.

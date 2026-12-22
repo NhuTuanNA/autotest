@@ -1,4 +1,4 @@
-# Buổi 03 — Postman cơ bản
+# Buổi 02 — Postman cơ bản
 
 ## Mục tiêu
 - Cài Postman.

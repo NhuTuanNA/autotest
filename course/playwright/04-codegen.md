@@ -1,4 +1,4 @@
-# Buổi 11 — Codegen: bắt chước có kiểm soát
+# Buổi 04 — Codegen: bắt chước có kiểm soát
 
 ## Mục tiêu
 - Record thao tác để tạo code.

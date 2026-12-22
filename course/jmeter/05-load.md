@@ -48,7 +48,7 @@ Giữ nguyên ramp 10 giây, tổng 90 giây, think 300 ms, size 10. Với từn
 | 20 nếu cần | | | | | |
 | 6 sau thử | | | | | |
 
-Nếu 6 đạt và 12 trượt, thử 9 bằng lệnh sau rồi tiếp tục chia đôi khoảng. Đổi tên JTL và thư mục HTML mỗi lần. Với server lớp nhớ thêm tham số host.
+Nếu 6 đạt và 12 trượt, thử 9 bằng lệnh sau rồi tiếp tục chia đôi khoảng. Đổi tên JTL và thư mục HTML mỗi lần. Với server lớp, thêm `-Jhost=100.106.186.86`.
 
 ```bash
 jmeter -n -t solutions/history.jmx -Jusers=9 -Jloops=-1 -Jseconds=90 -Jramp=10 -l results/u9.jtl -e -o results/u9-html

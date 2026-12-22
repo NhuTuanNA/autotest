@@ -1,12 +1,12 @@
 {
   "info": {
     "name": "JavaScript + Postman",
-    "description": "Buổi 05–07 • Mở từng request, chọn Send và đọc Test Results. Các TODO nằm trong Scripts → Post-response. Không cần environment.",
+    "description": "Postman 04–06 • Mở từng request, chọn Send và đọc Test Results. Các TODO nằm trong Scripts → Post-response. Không cần environment.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "05A - GET Post 1",
+      "name": "04A - GET Post 1",
       "request": {
         "method": "GET",
         "header": [],
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "05B - POST Post",
+      "name": "04B - POST Post",
       "request": {
         "method": "POST",
         "header": [
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "06A - Todo 1",
+      "name": "05A - Todo 1",
       "request": {
         "method": "GET",
         "header": [],
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "06B - Todo 4",
+      "name": "05B - Todo 4",
       "request": {
         "method": "GET",
         "header": [],
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "07A - Todos of user 1",
+      "name": "06A - Todos of user 1",
       "request": {
         "method": "GET",
         "header": [],
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "07B - Comments of post 1",
+      "name": "06B - Comments of post 1",
       "request": {
         "method": "GET",
         "header": [],
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "07C - Post 2 by field",
+      "name": "06C - Post 2 by field",
       "request": {
         "method": "GET",
         "header": [],

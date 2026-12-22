@@ -1,4 +1,4 @@
-# Buổi 13 — Guided Mini Project
+# Buổi 06 — Guided Mini Project
 
 ## Mục tiêu
 - Ghép locator + action + assertion.

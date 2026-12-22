@@ -34,7 +34,7 @@ Thêm **Timer → Constant Timer** dưới riêng History, Thread Delay = 300 ms
 - Chạy 1 thread × 3 vòng. Phải thấy 6 sample, từng cặp ứng với demo01, demo02, demo03. Sau đó thử 3 thread × 1 vòng. Ghép theo **Thread Name** vì thứ tự hoàn thành có thể xen kẽ.
 - Đổi JSON Path trong Extractor thành `$.accessToken`. Quan sát Session vẫn trả đúng token, còn Request của History gửi Bearer MISSING và nhận 401. Thử **Sampler → Debug Sampler** sau Session để xem biến giả trong View Results Tree. Xóa Debug Sampler sau khi sửa.
 - Chạy lại từ đầu. Nếu thấy `${user}` nguyên văn, kiểm tra tiêu đề CSV, tên biến và thư mục file. Nếu Session sai mà History vẫn chạy, xem thiết lập xử lý lỗi.
-- So với [history.jmx](../../exercises/jmeter/solutions/history.jmx). Bản mẫu dùng `${__P(size,10)}` để đọc tham số CLI, mặc định 10. Khi mở GUI trên máy học viên, có thể khởi động bằng `jmeter -Jhost=192.168.1.20` với IP lớp đã thay.
+- So với [history.jmx](../../exercises/jmeter/solutions/history.jmx). Bản mẫu dùng `${__P(size,10)}` để đọc tham số CLI, mặc định 10. Khi mở GUI trên máy học viên, có thể khởi động bằng `jmeter -Jhost=100.106.186.86` để dùng máy chủ lớp qua VPN. Nếu tự chạy Bank Lab, mở `jmeter` như bình thường.
 
 **Nộp bài** — JMX, bảng 3 khách gồm thread, user, owner, kết quả. Giải thích sự khác nhau giữa truyền dữ liệu động (correlation) và thay dữ liệu đầu vào (parameterization).
 

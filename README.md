@@ -14,20 +14,21 @@ Thay vì học lập trình nhiều tuần rồi mới bắt đầu automation.
 
 ## [Mục lục khóa học](course/README.md)
 
-- [Postman](course/postman/README.md) — Buổi 02–07 và 16, từ HTTP đến kiểm thử API bằng JavaScript và Collection Runner.
-- [Playwright](course/playwright/README.md) — Buổi 08–13, từ UI test đầu tiên đến mini project.
+- [Common](course/common/README.md) — 4 bài dùng chung về cách học, tư duy kiểm thử, bài tổng hợp và hướng học tiếp.
+- [Postman](course/postman/README.md) — 7 bài, từ HTTP đến kiểm thử API bằng JavaScript và Collection Runner.
+- [Playwright](course/playwright/README.md) — 6 bài, từ UI test đầu tiên đến mini project.
 
 ## Khóa thực hành JMeter
 
-**[JMeter OJT — 10 buổi kiểm thử hiệu năng API](course/jmeter/README.md)** dành cho manual tester. Có thể học sau Buổi 05 hoặc nối tiếp Buổi 16. Tự dựng kịch bản, đo tải, kiểm tra phục hồi và lập báo cáo phát hành trên [Bank Lab](exercises/jmeter/README.md) chạy local hoặc qua LAN/VPN riêng.
+**[JMeter OJT — 10 buổi kiểm thử hiệu năng API](course/jmeter/README.md)** dành cho manual tester. Có thể học sau Postman 04 hoặc nối tiếp Postman 07. Tự dựng kịch bản, đo tải, kiểm tra phục hồi và lập báo cáo phát hành trên [Bank Lab](exercises/jmeter/README.md) chạy local hoặc qua LAN/VPN riêng.
 
 ## Bắt đầu từ đâu?
 
 Nếu học trên **Windows**, làm theo đúng thứ tự:
 
 1. **[Setup Windows](setup/windows.md)** — cài VS Code, Node.js, Postman, Playwright. Nếu lỗi, xem **[Troubleshooting Windows](setup/troubleshooting-windows.md)**.
-2. **[Buổi 00 — Cách học & dùng AI](course/00-learning-method.md)**.
-3. Học lần lượt Buổi 01 -> 14.
+2. **[Common 01 — Cách học & dùng AI](course/common/01-learning-method.md)**.
+3. Học [Common 02](course/common/02-automation-mindset.md), Postman 01–06 và Playwright 01–06 rồi làm [Common 03](course/common/03-final-challenge.md).
 4. Khi bài học yêu cầu thực hành, dùng code có sẵn trong **[exercises/](exercises/)**.
 5. Chỉ mở `solutions/` sau khi đã thử `starter/`.
 
@@ -42,7 +43,7 @@ powershell -ExecutionPolicy Bypass -File .\setup\check-environment.ps1
 JavaScript:
 
 ```powershell
-node .\exercises\javascript\session-06\hello.js
+node .\exercises\javascript\session-05\hello.js
 ```
 
 Playwright:
@@ -58,9 +59,9 @@ npm test
 
 ---
 
-## Mục tiêu vòng 1 — 14 buổi
+## Mục tiêu vòng 1
 
-Sau 14 buổi, người học có thể:
+Sau vòng 1, người học có thể:
 
 - Giải thích Automation Testing là gì và khi nào nên automate.
 - Hiểu API, HTTP, Request, Response, JSON và status code cơ bản.
@@ -76,27 +77,27 @@ Sau 14 buổi, người học có thể:
 
 ---
 
-## Lộ trình
+## Lộ trình vòng 1
 
 | Buổi | Chủ đề | Thực hành chính |
 |---|---|---|
-| 00 | [Cách học & dùng AI](course/00-learning-method.md) | Prompt AI đúng cách |
-| 01 | [Automation mindset](course/01-automation-mindset.md) | Phân loại testcase |
-| 02 | [API & HTTP](course/postman/02-api-http.md) | Mô hình request/response |
-| 03 | [Postman](course/postman/03-postman-basic.md) | Import collection + gửi request |
-| 04 | [API test design](course/postman/04-api-test-design.md) | Positive/negative/boundary |
-| 05 | [API assertion](course/postman/05-postman-assertion.md) | Tạo PASS/FAIL |
-| 06 | [JavaScript I](course/postman/06-javascript-1.md) | `session-06/` |
-| 07 | [JavaScript II](course/postman/07-javascript-2.md) | `session-07/` |
-| 08 | [Playwright](course/playwright/08-playwright-first-test.md) | Setup và chạy test |
-| 09 | [Anatomy of UI test](course/playwright/09-ui-test-anatomy.md) | Add Todo |
-| 10 | [Locator](course/playwright/10-locators.md) | getByRole/getByText/... |
-| 11 | [Codegen](course/playwright/11-codegen.md) | Record -> đọc -> chỉnh |
-| 12 | [Assertion & Debug](course/playwright/12-assertion-debug.md) | `04-debug-me.spec.ts` |
-| 13 | [Guided mini project](course/playwright/13-guided-mini-project.md) | 3 UI tests |
-| 14 | [Final challenge](course/14-final-challenge.md) | API + JS + UI + interview |
+| Common 01 | [Cách học & dùng AI](course/common/01-learning-method.md) | Prompt AI đúng cách |
+| Common 02 | [Automation mindset](course/common/02-automation-mindset.md) | Phân loại testcase |
+| Postman 01 | [API & HTTP](course/postman/01-api-http.md) | Mô hình request/response |
+| Postman 02 | [Postman](course/postman/02-postman-basic.md) | Import collection + gửi request |
+| Postman 03 | [API test design](course/postman/03-api-test-design.md) | Positive/negative/boundary |
+| Postman 04 | [API assertion](course/postman/04-postman-assertion.md) | Tạo PASS/FAIL |
+| Postman 05 | [JavaScript I](course/postman/05-javascript-1.md) | `session-05/` |
+| Postman 06 | [JavaScript II](course/postman/06-javascript-2.md) | `session-06/` |
+| Playwright 01 | [Playwright](course/playwright/01-playwright-first-test.md) | Setup và chạy test |
+| Playwright 02 | [Anatomy of UI test](course/playwright/02-ui-test-anatomy.md) | Add Todo |
+| Playwright 03 | [Locator](course/playwright/03-locators.md) | getByRole/getByText/... |
+| Playwright 04 | [Codegen](course/playwright/04-codegen.md) | Record -> đọc -> chỉnh |
+| Playwright 05 | [Assertion & Debug](course/playwright/05-assertion-debug.md) | `04-debug-me.spec.ts` |
+| Playwright 06 | [Guided mini project](course/playwright/06-guided-mini-project.md) | 3 UI tests |
+| Common 03 | [Final challenge](course/common/03-final-challenge.md) | API + JS + UI + interview |
 
-Bắt đầu tại **[course/00-learning-method.md](course/00-learning-method.md)**.
+Bắt đầu tại **[Common 01 — Cách học và dùng AI](course/common/01-learning-method.md)**.
 
 ---
 
@@ -110,20 +111,19 @@ autotest/
 │   ├── troubleshooting-windows.md
 │   └── check-environment.ps1
 ├── course/
-│   ├── 00-learning-method.md
-│   ├── 01-automation-mindset.md
-│   ├── 14-final-challenge.md
-│   ├── 15-next-steps.md
+│   ├── common/
 │   ├── postman/
 │   ├── playwright/
 │   └── jmeter/
 ├── exercises/
 │   ├── jmeter/
 │   ├── javascript/
-│   │   ├── session-06/
-│   │   └── session-07/
+│   │   ├── session-05/
+│   │   └── session-06/
 │   ├── postman/
-│   │   └── Automation-Learning.postman_collection.json
+│   │   ├── Automation-Learning.postman_collection.json
+│   │   ├── JavaScript-Postman.postman_collection.json
+│   │   └── Automation-API-Runner.postman_collection.json
 │   └── playwright/
 │       ├── package.json
 │       ├── playwright.config.ts
@@ -146,15 +146,15 @@ Import:
 exercises/postman/Automation-Learning.postman_collection.json
 ```
 
-Có sẵn GET/POST và assertion mẫu. Học tiếp với **[Buổi 16 — Auto test API với Postman](course/postman/16-postman-api-automation.md)** và [collection thực hành Collection Runner](exercises/postman/Automation-API-Runner.postman_collection.json).
+Có sẵn GET/POST và assertion mẫu. Học tiếp với **[Postman 07 — Auto test API với Postman](course/postman/07-postman-api-automation.md)** và [collection thực hành Collection Runner](exercises/postman/Automation-API-Runner.postman_collection.json).
 
 ### JavaScript
 
 Ví dụ:
 
 ```powershell
-node .\exercises\javascript\session-06\01-condition.js
-node .\exercises\javascript\session-06\02-function-starter.js
+node .\exercises\javascript\session-05\01-condition.js
+node .\exercises\javascript\session-05\02-function-starter.js
 ```
 
 Sau khi tự làm mới xem:
@@ -217,6 +217,6 @@ npx playwright test tests\starter\04-debug-me.spec.ts --headed
 
 ## Sau vòng 1
 
-Tiếp tục tại **[course/15-next-steps.md](course/15-next-steps.md)** để chuyển sang 2–4 tuần đào sâu và làm Banking Automation mini project.
+Tiếp tục tại **[Common 04 — Hướng học tiếp](course/common/04-next-steps.md)** để chuyển sang 2–4 tuần đào sâu và làm Banking Automation mini project.
 
 Bộ câu hỏi phỏng vấn: **[interview/README.md](interview/README.md)**.

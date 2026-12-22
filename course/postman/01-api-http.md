@@ -1,4 +1,4 @@
-# Buổi 02 — API, HTTP, Request và Response
+# Buổi 01 — API, HTTP, Request và Response
 
 ## Mục tiêu
 - Hiểu API ở mức đủ dùng cho tester.
