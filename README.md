@@ -12,6 +12,11 @@ Thay vì học lập trình nhiều tuần rồi mới bắt đầu automation.
 
 ---
 
+## [Mục lục khóa học](course/README.md)
+
+- [Postman](course/postman/README.md) — Buổi 02–07 và 16, từ HTTP đến kiểm thử API bằng JavaScript và Collection Runner.
+- [Playwright](course/playwright/README.md) — Buổi 08–13, từ UI test đầu tiên đến mini project.
+
 ## Khóa thực hành JMeter
 
 **[JMeter OJT — 10 buổi kiểm thử hiệu năng API](course/jmeter/README.md)** dành cho manual tester. Có thể học sau Buổi 05 hoặc nối tiếp Buổi 16. Tự dựng kịch bản, đo tải, kiểm tra phục hồi và lập báo cáo phát hành trên [Bank Lab](exercises/jmeter/README.md) chạy local hoặc qua LAN/VPN riêng.
@@ -75,21 +80,21 @@ Sau 14 buổi, người học có thể:
 
 | Buổi | Chủ đề | Thực hành chính |
 |---|---|---|
-| 00 | Cách học & dùng AI | Prompt AI đúng cách |
-| 01 | Automation mindset | Phân loại testcase |
-| 02 | API & HTTP | Mô hình request/response |
-| 03 | Postman | Import collection + gửi request |
-| 04 | API test design | Positive/negative/boundary |
-| 05 | API assertion | Tạo PASS/FAIL |
-| 06 | JavaScript I | `session-06/` |
-| 07 | JavaScript II | `session-07/` |
-| 08 | Playwright | Setup và chạy test |
-| 09 | Anatomy of UI test | Add Todo |
-| 10 | Locator | getByRole/getByText/... |
-| 11 | Codegen | Record -> đọc -> chỉnh |
-| 12 | Assertion & Debug | `04-debug-me.spec.ts` |
-| 13 | Guided mini project | 3 UI tests |
-| 14 | Final challenge | API + JS + UI + interview |
+| 00 | [Cách học & dùng AI](course/00-learning-method.md) | Prompt AI đúng cách |
+| 01 | [Automation mindset](course/01-automation-mindset.md) | Phân loại testcase |
+| 02 | [API & HTTP](course/postman/02-api-http.md) | Mô hình request/response |
+| 03 | [Postman](course/postman/03-postman-basic.md) | Import collection + gửi request |
+| 04 | [API test design](course/postman/04-api-test-design.md) | Positive/negative/boundary |
+| 05 | [API assertion](course/postman/05-postman-assertion.md) | Tạo PASS/FAIL |
+| 06 | [JavaScript I](course/postman/06-javascript-1.md) | `session-06/` |
+| 07 | [JavaScript II](course/postman/07-javascript-2.md) | `session-07/` |
+| 08 | [Playwright](course/playwright/08-playwright-first-test.md) | Setup và chạy test |
+| 09 | [Anatomy of UI test](course/playwright/09-ui-test-anatomy.md) | Add Todo |
+| 10 | [Locator](course/playwright/10-locators.md) | getByRole/getByText/... |
+| 11 | [Codegen](course/playwright/11-codegen.md) | Record -> đọc -> chỉnh |
+| 12 | [Assertion & Debug](course/playwright/12-assertion-debug.md) | `04-debug-me.spec.ts` |
+| 13 | [Guided mini project](course/playwright/13-guided-mini-project.md) | 3 UI tests |
+| 14 | [Final challenge](course/14-final-challenge.md) | API + JS + UI + interview |
 
 Bắt đầu tại **[course/00-learning-method.md](course/00-learning-method.md)**.
 
@@ -106,9 +111,11 @@ autotest/
 │   └── check-environment.ps1
 ├── course/
 │   ├── 00-learning-method.md
-│   ├── ...
+│   ├── 01-automation-mindset.md
+│   ├── 14-final-challenge.md
 │   ├── 15-next-steps.md
-│   ├── 16-postman-api-automation.md
+│   ├── postman/
+│   ├── playwright/
 │   └── jmeter/
 ├── exercises/
 │   ├── jmeter/
@@ -139,7 +146,7 @@ Import:
 exercises/postman/Automation-Learning.postman_collection.json
 ```
 
-Có sẵn GET/POST và assertion mẫu. Học tiếp với **[Buổi 16 — Auto test API với Postman](course/16-postman-api-automation.md)** và [collection thực hành Collection Runner](exercises/postman/Automation-API-Runner.postman_collection.json).
+Có sẵn GET/POST và assertion mẫu. Học tiếp với **[Buổi 16 — Auto test API với Postman](course/postman/16-postman-api-automation.md)** và [collection thực hành Collection Runner](exercises/postman/Automation-API-Runner.postman_collection.json).
 
 ### JavaScript
 

@@ -6,7 +6,7 @@
 
 ## 1. Chạy mẫu và đọc dữ liệu (10 phút)
 
-Import [collection thực hành](../exercises/postman/JavaScript-Postman.postman_collection.json) vào Postman nếu chưa có (GitHub → **Download raw file** → Postman → **Import**). Chọn **JavaScript + Postman → 06A - Todo 1**. Bấm **Send** rồi xem **Body** và **Test Results**. Mẫu có **4 PASS**.
+Import [collection thực hành](../../exercises/postman/JavaScript-Postman.postman_collection.json) vào Postman nếu chưa có (GitHub → **Download raw file** → Postman → **Import**). Chọn **JavaScript + Postman → 06A - Todo 1**. Bấm **Send** rồi xem **Body** và **Test Results**. Mẫu có **4 PASS**.
 
 Bạn cũng có thể tự tạo `GET https://jsonplaceholder.typicode.com/todos/1`. Mở **Scripts → Post-response** và dùng script đầy đủ ở mục 4.
 
@@ -146,7 +146,7 @@ Với URL `/todos/1`, mã nhận được là 1 và trạng thái là `false`. C
 
 Quay lại [quy tắc chuyển tiền ở Buổi 04](04-api-test-design.md). Giả sử tài khoản hợp lệ, số dư và số tiền đều là số nguyên VND. Chỉ xét hai điều kiện về số tiền. Phần này chạy **JavaScript thuần trên Node.js** để luyện hàm, chưa gọi API ngân hàng.
 
-Từ thư mục gốc repo, chạy trong PowerShell rồi mở [file điều kiện](../exercises/javascript/session-06/01-condition.js).
+Từ thư mục gốc repo, chạy trong PowerShell rồi mở [file điều kiện](../../exercises/javascript/session-06/01-condition.js).
 
 ```powershell
 node .\exercises\javascript\session-06\01-condition.js
@@ -154,7 +154,7 @@ node .\exercises\javascript\session-06\01-condition.js
 
 Kết quả đầu tiên là `Transfer allowed`. Thử đổi `amount` thành `0`, lưu rồi chạy lại để thấy nhánh `else` in `Transfer rejected`. Trả file về giá trị ban đầu. `amount > 0` loại số 0 và số âm. `amount <= balance` cho phép chuyển đúng bằng số dư. Dùng `&&` để bắt buộc cả hai cùng đúng.
 
-Mở [starter](../exercises/javascript/session-06/02-function-starter.js). Viết `isValidAmount(amount)` để kiểm tra số dương, `isEnoughBalance(balance, amount)` để kiểm tra số tiền không vượt số dư. Gọi cả hai trong `canTransfer` và trả về boolean. Để xem giá trị do hàm trả về, thêm từng lệnh như `console.log(isValidAmount(1000));` ở cuối file. Chạy lại sau mỗi lần lưu.
+Mở [starter](../../exercises/javascript/session-06/02-function-starter.js). Viết `isValidAmount(amount)` để kiểm tra số dương, `isEnoughBalance(balance, amount)` để kiểm tra số tiền không vượt số dư. Gọi cả hai trong `canTransfer` và trả về boolean. Để xem giá trị do hàm trả về, thêm từng lệnh như `console.log(isValidAmount(1000));` ở cuối file. Chạy lại sau mỗi lần lưu.
 
 ```powershell
 node .\exercises\javascript\session-06\02-function-starter.js
@@ -185,7 +185,7 @@ function canTransfer(balance, amount) {
 }
 ```
 
-[Solution trong repo](../exercises/javascript/session-06/02-function-solution.js) gộp hai điều kiện vào một dòng. Hai cách phải cho cùng kết quả với bảng trên. Riêng `isEnoughBalance` vẫn trả `true` với số tiền âm khi số dư dương, vì vậy cần cả `isValidAmount`.
+[Solution trong repo](../../exercises/javascript/session-06/02-function-solution.js) gộp hai điều kiện vào một dòng. Hai cách phải cho cùng kết quả với bảng trên. Riêng `isEnoughBalance` vẫn trả `true` với số tiền âm khi số dư dương, vì vậy cần cả `isValidAmount`.
 
 </details>
 

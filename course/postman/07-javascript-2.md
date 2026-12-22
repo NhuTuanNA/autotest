@@ -6,7 +6,7 @@ Cuối buổi, bạn sẽ đọc được một mảng object, dùng `for` và `
 
 ## 1. Đọc một object và một array (10 phút)
 
-Tải [JavaScript-Postman.postman_collection.json](../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file**, chọn **Import** trong Postman. Nếu đã sửa bài 05–06 trong collection cũ, hãy giữ bản đó và nhập bản mới thành bản sao để tránh mất bài làm.
+Tải [JavaScript-Postman.postman_collection.json](../../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file**, chọn **Import** trong Postman. Nếu đã sửa bài 05–06 trong collection cũ, hãy giữ bản đó và nhập bản mới thành bản sao để tránh mất bài làm.
 
 Mở **JavaScript + Postman → 07A - Todos of user 1**. Chọn **Send** rồi xem **Body** của `GET https://jsonplaceholder.typicode.com/todos?userId=1`. Trong **Params**, `userId=1` yêu cầu API chỉ lấy công việc của người dùng số 1.
 
@@ -192,7 +192,7 @@ So khớp tiêu đề chính xác phù hợp với dữ liệu mẫu cố địn
 
 ## 5. Tự chạy 5 test case chuyển tiền trên Node.js (15 phút)
 
-Mở [01-array-object.js](../exercises/javascript/session-07/01-array-object.js). Trong PowerShell ở thư mục gốc repo, chạy lệnh sau.
+Mở [01-array-object.js](../../exercises/javascript/session-07/01-array-object.js). Trong PowerShell ở thư mục gốc repo, chạy lệnh sau.
 
 ```powershell
 node .\exercises\javascript\session-07\01-array-object.js
@@ -200,7 +200,7 @@ node .\exercises\javascript\session-07\01-array-object.js
 
 Tìm `account.balance` trong Console và đếm số dòng `Amount`. Bạn sẽ thấy số dư 5.000.000 và 6 số tiền. Tại sao mã tài khoản `"001"` được lưu dưới dạng chuỗi? Nếu chuyển sang số, bạn sẽ mất hai số 0 ở đầu.
 
-Mở [02-data-driven-starter.js](../exercises/javascript/session-07/02-data-driven-starter.js). Mỗi object trong `testCases` là một dòng gồm `name`, `balance`, `amount`, `expected`. Giả sử số dư là 5.000.000 VND và đầu vào là số nguyên.
+Mở [02-data-driven-starter.js](../../exercises/javascript/session-07/02-data-driven-starter.js). Mỗi object trong `testCases` là một dòng gồm `name`, `balance`, `amount`, `expected`. Giả sử số dư là 5.000.000 VND và đầu vào là số nguyên.
 
 | Case | Số tiền | Được chuyển? |
 | --- | ---: | --- |
@@ -218,7 +218,7 @@ Mở [02-data-driven-starter.js](../exercises/javascript/session-07/02-data-driv
 node .\exercises\javascript\session-07\02-data-driven-starter.js
 ```
 
-Sau khi tự làm, xem [lời giải](../exercises/javascript/session-07/02-data-driven-solution.js). Cú pháp `điều_kiện ? "PASS" : "FAIL"` trong lời giải là cách viết gọn để chọn một trong hai giá trị. **Thử thêm** case chuyển 1 VND với expected `true` mà không sửa vòng lặp.
+Sau khi tự làm, xem [lời giải](../../exercises/javascript/session-07/02-data-driven-solution.js). Cú pháp `điều_kiện ? "PASS" : "FAIL"` trong lời giải là cách viết gọn để chọn một trong hai giá trị. **Thử thêm** case chuyển 1 VND với expected `true` mà không sửa vòng lặp.
 
 ## Khi gặp lỗi
 
@@ -245,6 +245,6 @@ Sau khi tự làm, xem [lời giải](../exercises/javascript/session-07/02-data
 - [ ] Hoàn thành 07B với 12 PASS và 07C với 4 PASS sau khi sửa lỗi.
 - [ ] Tự chạy 5 case chuyển tiền và thêm case mới mà không sao chép logic kiểm tra.
 
-**Học tiếp** · [Buổi 08 — Playwright](08-playwright-first-test.md) · [Buổi 16 — Nối request và chạy collection](16-postman-api-automation.md)
+**Học tiếp** · [Buổi 08 — Playwright](../playwright/08-playwright-first-test.md) · [Buổi 16 — Nối request và chạy collection](16-postman-api-automation.md)
 
 **Tài liệu** · [F8 JavaScript cơ bản](https://f8.edu.vn/courses/javascript-co-ban) · [Postman test scripts](https://learning.postman.com/docs/tests-and-scripts/write-scripts/test-scripts/) · [JSONPlaceholder](https://jsonplaceholder.typicode.com/)

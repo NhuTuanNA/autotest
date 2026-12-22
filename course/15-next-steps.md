@@ -4,7 +4,7 @@ Sau 14 buổi, chuyển từ **bắt chước** sang **tự làm**.
 
 ## Tuần 3 — JavaScript + API sâu hơn
 
-Bắt đầu phần thực hành API với [Buổi 16 — Auto test API với Postman](16-postman-api-automation.md) để nối request bằng biến collection và chạy cả bộ test.
+Bắt đầu phần thực hành API với [Buổi 16 — Auto test API với Postman](postman/16-postman-api-automation.md) để nối request bằng biến collection và chạy cả bộ test.
 - async/await trực quan
 - destructuring cơ bản
 - array methods cần thiết

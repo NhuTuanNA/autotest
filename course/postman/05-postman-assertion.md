@@ -6,7 +6,7 @@
 
 ## 1. Gửi request và đối chiếu bằng mắt (10 phút)
 
-1. Tải [JavaScript-Postman.postman_collection.json](../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file** trên GitHub. Trong Postman, chọn **Import** và mở file. Bài này dùng collection **JavaScript + Postman**, tách riêng để giữ nguyên bài tập Buổi 03.
+1. Tải [JavaScript-Postman.postman_collection.json](../../exercises/postman/JavaScript-Postman.postman_collection.json) bằng **Download raw file** trên GitHub. Trong Postman, chọn **Import** và mở file. Bài này dùng collection **JavaScript + Postman**, tách riêng để giữ nguyên bài tập Buổi 03.
 2. Mở **05A - GET Post 1** rồi bấm **Send**. Xem status, sau đó mở **Body**. Đối chiếu từng dòng trong bảng trước khi xem kết quả tự động.
 3. Mở **Test Results**. Bạn sẽ thấy **2 PASS** đầu tiên. Chọn **Scripts → Post-response** để xem JavaScript đã chạy sau khi nhận response. Giao diện cũ gọi phần này là **Tests**.
 

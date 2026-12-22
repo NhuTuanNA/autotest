@@ -2,7 +2,7 @@
 
 **Ticket QA-17** — Sau khi đổi cách truy vấn lịch sử giao dịch, đội sản phẩm hỏi liệu bản mới còn đáp ứng giờ cao điểm. Bạn phải chứng minh dữ liệu trả về đúng, dựng tải theo hành vi khách hàng và đưa khuyến nghị phát hành có số liệu.
 
-Dành cho manual tester. Cần biết mở terminal, đọc JSON và HTTP cơ bản. Nếu mới hoàn toàn, đọc [Buổi 02](../02-api-http.md) và [Buổi 05](../05-postman-assertion.md). Có thể học độc lập với Playwright. [Buổi 16](../16-postman-api-automation.md) giúp bạn nhìn ra cách nối request tương tự Postman. Không cần viết Java.
+Dành cho manual tester. Cần biết mở terminal, đọc JSON và HTTP cơ bản. Nếu mới hoàn toàn, đọc [Buổi 02](../postman/02-api-http.md) và [Buổi 05](../postman/05-postman-assertion.md). Có thể học độc lập với Playwright. [Buổi 16](../postman/16-postman-api-automation.md) giúp bạn nhìn ra cách nối request tương tự Postman. Không cần viết Java.
 
 **Bắt đầu** → [Bài 01](01-setup.md) · [Bộ lab và cách chạy server](../../exercises/jmeter/README.md) · [Phiếu bàn giao](report.md)
 
