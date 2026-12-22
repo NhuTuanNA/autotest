@@ -1,16 +1,22 @@
-# 02 · Dạy JMeter tự phát hiện phản hồi sai
+# 02 · Kiểm tra tự động xem lịch sử có đúng khách không
 
-[Mục lục](README.md) · [Ghi nhớ bài 02](#ghi-nhớ-sau-bài-02) · [Tra nhanh](notes.md) · [Ôn bài 01](01-setup.md) · 60–75 phút
+[Mục lục](README.md) · [Ghi nhớ cuối bài](#ghi-nhớ-sau-bài-02) · [Tra thuật ngữ](notes.md) · 60–75 phút
 
-## Bài này giúp bạn làm được gì?
+## Tình huống và yêu cầu kiểm thử
 
-**Vấn đề của bài 01** — Bạn nhìn thấy HTTP `200` rồi tự đọc `"status":"UP"`. Nếu phải chạy 1.000 lần, bạn sẽ kiểm tra 1.000 phản hồi bằng mắt thế nào?
+> Khách hàng A đăng nhập, chọn xem một giao dịch gần nhất. Bộ phận nghiệp vụ muốn chắc rằng giao dịch hiện ra đúng là của A. Nếu khách yêu cầu số dòng vượt giới hạn, hệ thống cũng phải từ chối đúng lý do.
 
-**Bài này học một kỹ năng** — chuyển một yêu cầu nghiệp vụ thành điều kiện để JMeter tự đánh dấu PASS hoặc FAIL. Điều kiện đó gọi là **assertion**. Bạn sẽ dùng nó để bắt hai lỗi dễ bỏ qua là API trả sai chủ tài khoản và API chấp nhận dữ liệu ngoài giới hạn.
+### Phân tích đề bài
 
-Mở `my-work/first.jmx`, lưu bản sao thành `my-work/checks.jmx`. Giữ Health, 1 thread, 1 vòng, View Results Tree. Nếu chưa có file, dùng [starter](../../exercises/jmeter/starter/health.jmx), chỉnh IP theo [bài 01](01-setup.md) rồi thêm listener. Trước mỗi lần chạy, dùng **Run → Clear All**.
+Khi kiểm tra bằng tay, bạn sẽ đối chiếu khách đang đăng nhập với tên chủ tài khoản và nội dung giao dịch. Trên Bank Lab, khách A có mã `demo01`. Tình huống này có thể sai dù hệ thống báo đã xử lý xong. Vì vậy cần kiểm riêng mã phản hồi, chủ tài khoản và nội dung trả về.
 
-## 1. Từ câu nói của khách hàng đến hai phép kiểm tra
+**Việc bạn sẽ tự làm được** — Biến từng điều bạn sẽ kiểm bằng mắt thành một quy tắc để JMeter tự báo đạt hoặc không đạt. Quy tắc đó gọi là **assertion**. Ta sẽ thử trên kết quả quen thuộc ở bài 01 trước, rồi áp dụng cho lịch sử giao dịch.
+
+**Hai từ sẽ gặp trên màn hình** — PASS nghĩa là đạt các điều kiện bạn đã đặt. FAIL nghĩa là có ít nhất một điều kiện không đạt hoặc lần gọi gặp lỗi. Đầu tiên hãy cố tình tạo một lần FAIL để biết JMeter có thực sự kiểm tra điều bạn muốn hay chưa.
+
+Mở `my-work/first.jmx`, lưu bản sao thành `my-work/checks.jmx`. Giữ yêu cầu Health, một người dùng ảo, một vòng và mục xem kết quả View Results Tree. Nếu chưa có file, dùng [starter](../../exercises/jmeter/starter/health.jmx), chỉnh IP theo [bài 01](01-setup.md) rồi thêm listener. Trước mỗi lần chạy, dùng **Run → Clear All**.
+
+## 1. Tập đặt hai điều kiện trên chức năng đã làm ở bài 01
 
 Yêu cầu là “Gọi Health phải nhận HTTP 200 và trạng thái dịch vụ phải là UP”. Chạy Health một lần, nhìn **Sampler result** và **Response data** để tìm hai giá trị đó.
 
@@ -22,6 +28,8 @@ Yêu cầu là “Gọi Health phải nhận HTTP 200 và trạng thái dịch v
 **Nguyên tắc** — Viết điều bạn mong đợi trước khi xem kết quả. Nếu cứ lấy giá trị API vừa trả về làm kỳ vọng, bạn có thể vô tình xác nhận cả một lỗi.
 
 ### 1A. Kiểm tra đúng mã HTTP (10 phút)
+
+**Mã HTTP** là số mà dịch vụ gửi kèm câu trả lời. Trong Bank Lab, 200 nghĩa là tra cứu thành công, 400 là thông tin gửi lên không hợp lệ, 401 là thiếu hoặc sai thông tin xác nhận phiên. Đây là mã của lần gọi dịch vụ. Trên dự án ngân hàng, bạn có thể còn phải kiểm tra mã kết quả nghiệp vụ riêng trong nội dung trả về.
 
 Chuột phải **Health → Add → Assertions → Response Assertion**. Đặt tên `Health phải trả 200`. Chọn như sau.
 
@@ -43,7 +51,7 @@ Request gửi đi không đổi. Server vẫn trả 200, trong khi chính bạn 
 
 ### 1B. Kiểm tra có trường và kiểm tra đúng giá trị (10 phút)
 
-Chuột phải **Health → Add → Assertions → JSON Assertion**. Đặt tên `Trạng thái dịch vụ`. JSON Path là cách chỉ vị trí dữ liệu. Với `{"status":"UP","mode":"normal"}`, dấu `$` chỉ toàn bộ phản hồi và `.status` chọn trường status.
+Chuột phải **Health → Add → Assertions → JSON Assertion**. Đặt tên `Trạng thái dịch vụ`. **JSON** là cách viết dữ liệu thành từng cặp tên và giá trị. Bạn có thể đọc `"status":"UP"` như đọc cột “Trạng thái” có giá trị “Sẵn sàng”. JSON Path chỉ nơi JMeter cần tìm trong câu trả lời. Với `{"status":"UP","mode":"normal"}`, dấu `$` chỉ toàn bộ phản hồi và `.status` chọn trường status.
 
 | Lần chạy | Assert JSON Path exists | Additionally assert value | Expected Value | Hãy đoán trước khi chạy |
 |---|---|---|---|---|
@@ -67,14 +75,16 @@ Khôi phục cấu hình C. Hai assertion nằm **dưới Health** vì chúng ch
 
 **Yêu cầu** — Khách demo01 xem một giao dịch. API phải trả lịch sử của demo01. Trước khi thao tác, hãy tự trả lời xem chỉ kiểm `count = 1` có phát hiện nhầm chủ không.
 
-1. Nhân bản Health trong cùng Thread Group, đặt tên **History**. Xóa JSON Assertion kiểm status ở bản sao. Giữ Response Assertion mã 200 và đổi tên cho đúng. Tạm **Disable** Health gốc để chỉ xem kết quả History.
+1. Chuột phải Health, chọn **Duplicate** để tạo bản sao trong cùng Thread Group, đặt tên **History**. Xóa JSON Assertion kiểm status ở bản sao. Giữ Response Assertion mã 200 và đổi tên cho đúng. Tạm **Disable** Health gốc để chỉ xem kết quả History.
 2. Chọn **GET**, Path `/history`. Trong **Parameters** thêm Name `size` và Value `1`. Khi gọi GET, JMeter ghép thành `/history?size=1`. Tham số này cho server biết cần trả bao nhiêu dòng.
-3. Chuột phải **History → Add → Config Element → HTTP Header Manager**. Thêm Name `Authorization`, Value `Bearer lab-demo01`. Header gửi kèm thông tin phiên để Bank Lab biết ai đang xem. Token giả này chỉ dùng trong lab. Đặt header dưới History để không gửi nó cho Health.
+3. Chuột phải **History → Add → Config Element → HTTP Header Manager**. Thêm Name `Authorization`, Value `Bearer lab-demo01`. **Header** là thông tin đi kèm yêu cầu. Ở đây, `lab-demo01` là mã phiên thử (token) giúp Bank Lab biết khách nào đang tra cứu. Nhập nguyên giá trị, giữ một dấu cách sau Bearer. Không dùng mã phiên hoặc tài khoản ngân hàng thật. Đặt header dưới History để không gửi nó cho Health.
 4. Bấm Start. Trong **Request**, kiểm tra URL và header thực gửi. Trong **Response data**, đối chiếu với ví dụ.
 
 ```json
 {"owner":"demo01","count":1,"items":[{"id":"demo01-1","amount":10}]}
 ```
+
+Đọc mẫu trên theo nghiệp vụ. `owner` là chủ lịch sử, `count` là số dòng hệ thống báo đã trả, `items` là danh sách các dòng. Mỗi dòng có mã giao dịch `id` và số tiền giả lập `amount`. Dấu ngoặc vuông cho biết đây là một danh sách.
 
 Tạo ba JSON Assertion dưới History, mỗi điều kiện một tên để biết phần nào sai. Bật **Additionally assert value**, tắt regex như lần C.
 
@@ -89,7 +99,7 @@ Tạo ba JSON Assertion dưới History, mỗi điều kiện một tên để b
 <details>
 <summary>Hai điều kiện nào vẫn xanh? Có nên báo lỗi cho lập trình viên?</summary>
 
-HTTP 200 và count = 1 vẫn đúng. Owner và ID đầu đổi thành demo02 và demo02-1, nên hai điều kiện này sai. Chính người thử đã đổi phiên khách hàng. Trong thí nghiệm này server trả đúng theo phiên nhận được. Chỉ lập ticket sai chủ sau khi xác nhận request thực sự dùng phiên demo01 nhưng phản hồi lại thuộc demo02.
+HTTP 200 và count = 1 vẫn đúng. Owner và ID đầu đổi thành demo02 và demo02-1, nên hai điều kiện này sai. Chính người thử đã đổi phiên khách hàng. Trong thí nghiệm này server trả đúng theo phiên nhận được. Chỉ báo lỗi sai chủ sau khi xác nhận request thực sự dùng phiên demo01 nhưng phản hồi lại thuộc demo02.
 
 </details>
 

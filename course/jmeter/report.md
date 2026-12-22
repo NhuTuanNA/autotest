@@ -1,33 +1,41 @@
-# Phiếu kiểm thử hiệu năng · [Mã ticket / phiên bản]
+# Phiếu báo cáo kiểm thử · Tra cứu lịch sử giao dịch
 
-**Quyết định** — Đạt / Không đạt / Chưa đủ dữ liệu. Viết hai câu nêu bằng chứng quan trọng nhất và phạm vi áp dụng.
+Điền phần 1 trước khi chạy, phần 2 trong lúc thử và phần 3 khi đã đối chiếu số liệu. Dùng dữ liệu giả. Không gửi tên thật, số tài khoản thật hoặc mã phiên.
 
-## Trước khi chạy
+## 1. Chúng ta cần kiểm tra điều gì?
 
-- Mục tiêu nghiệp vụ, luồng chính, người duyệt, thời gian và quyền dừng:
-- Môi trường, cấu hình server, máy phát tải, mạng, Java/JMeter, phiên bản JMX và dữ liệu:
-- Số thread, ramp, thời lượng, think time, size, tỷ lệ luồng, trạng thái cache:
-- Cửa sổ, cách tính p95, ngưỡng lỗi, OK/s, điều kiện dừng và dọn dữ liệu:
+| Câu hỏi | Câu trả lời của bạn |
+|---|---|
+| Ai sử dụng, thực hiện thao tác gì, điều gì dễ xảy ra sai sót? | |
+| Phiên bản, máy chủ, chế độ Bank Lab, ngày giờ và múi giờ? | |
+| Bao nhiêu người cùng thao tác, nghỉ bao lâu, xem bao nhiêu dòng? | |
+| Tăng dần số người trong bao lâu, chạy tổng bao lâu, lấy số liệu khoảng nào? | |
+| Mức chờ chấp nhận được, tỷ lệ lỗi cho phép, số lượt tối thiểu mỗi giây? | |
+| Ai đồng ý cho chạy, khi nào phải dừng và ai có thể hỗ trợ? | |
 
-## Kết quả
+## 2. Đã quan sát thấy gì?
 
-| Run / mode | Nhãn và giây đo | Mẫu | Lỗi (số và %) | p95 OK ms | OK/s | Ngưỡng trượt | Bằng chứng |
-|---|---|---:|---:|---:|---:|---|---|
-| A-1 | | | | | | | |
-| B-1 | | | | | | | |
+Mỗi lượt đo ghi một dòng cho từng bước như mở phiên hoặc xem lịch sử. Báo riêng trường hợp trả nhầm dữ liệu kể cả khi mã HTTP là 200.
 
-Nhân dòng cho từng lượt. Ghi số thread thực, lỗi assertion, mã HTTP, giây phục hồi nếu có, thay đổi A/B, CPU/RAM và số liệu server cùng thời điểm. Ghi rõ số liệu thiếu.
+| Bản và lượt | Bước, khoảng đo | Số lần gọi | Số lỗi và tỷ lệ | p95 thành công (ms) | Lượt thành công/giây | Tiêu chí chưa đạt |
+|---|---|---:|---:|---:|---:|---|
+| A lần 1 | | | | | | |
+| B lần 1 | | | | | | |
 
-## Ticket phát hiện
+Lưu cùng báo cáo phiên bản Java/JMeter, cấu hình máy và mạng, tệp kịch bản, dữ liệu giả, lệnh chạy, kết quả chi tiết và biểu đồ. Ghi rõ trường hợp thiếu dữ liệu hoặc không tạo đủ số người như dự định.
 
-- Tiêu đề có tên API, điều kiện và tác động:
-- Các bước tái hiện và lệnh chạy đã bỏ thông tin nhạy cảm:
-- Kỳ vọng / thực tế / số lần tái hiện:
-- Bằng chứng JTL, dashboard, log, thời điểm và múi giờ:
-- Giả thuyết, cách xác minh, người phụ trách và tiêu chí retest:
+## 3. Đề xuất cho người phụ trách nghiệp vụ
 
-## Ví dụ cách viết kết luận
+**Kết luận** — Đạt / Chưa đạt / Chưa đủ dữ liệu. Nêu hai số liệu quan trọng và hành động đề xuất.
 
-“Số liệu minh họa của 20 lượt đầu trong review.csv cho thấy p95 History là 400 ms, vượt mục tiêu 250 ms dù trung bình chỉ 135 ms. Cần đo lại ở đúng tải giờ cao điểm trước khi quyết định phát hành vì bộ mẫu này chỉ có 2 lượt thành công/giây.”
+Ví dụ dùng 20 lượt đầu trong bài 08. “Trung bình khách chờ 135 mili giây. Tuy nhiên chỉ 18 trong 20 lượt hoàn tất trong 250 mili giây, tương ứng 90%. Yêu cầu là ít nhất 95%. Bộ mẫu này chưa đạt yêu cầu về thời gian. Cần đo lại ở đúng mức tải giờ cao điểm trước khi quyết định phát hành.”
 
-[Trở về khóa học](README.md)
+## 4. Phiếu ghi nhận vấn đề nếu phát hiện lỗi
+
+- **Hiện tượng và tác động** — Khách gặp khó khăn gì, ở bước nào?
+- **Cách thử lại** — Dùng bản nào, dữ liệu thử nào và thực hiện những bước gì?
+- **Mong đợi và thực tế** — Điều kiện nào không đạt, xảy ra bao nhiêu lần trên tổng số lần thử?
+- **Bằng chứng** — Ghi tên tệp, nhãn, thời điểm và đường dẫn đến kết quả đã loại bỏ thông tin nhạy cảm.
+- **Bước tiếp theo** — Điều gì mới là giả thuyết? Nhờ ai xác minh? Khi nào có thể xác nhận đã sửa?
+
+[Tra thuật ngữ](notes.md) · [Bài 10](10-project.md) · [Mục lục](README.md)

@@ -1,10 +1,16 @@
-# 07 · Đo độ bền và ảnh hưởng của lượng dữ liệu
+# 07 · Vì sao đầu ca tra cứu nhanh, cuối ca lại chậm?
 
-**Ticket** — “Đầu ca tra cứu nhanh, cuối ca chậm. Có phải do lịch sử quá dài?” Tách thời gian chạy khỏi kích thước trang. [Mục lục](README.md) · [Ghi nhớ bài 07](#ghi-nhớ-sau-bài-07) · [Tra nhanh](notes.md)
+[Mục lục](README.md) · [Ghi nhớ cuối bài](#ghi-nhớ-sau-bài-07) · [Tra thuật ngữ](notes.md) · 60–75 phút
 
-## Bài này giúp bạn làm được gì?
+## Tình huống và yêu cầu kiểm thử
 
-Nếu vừa chạy lâu hơn vừa tăng số dòng trả về, khi API chậm bạn khó biết yếu tố nào góp phần. Hãy thiết kế hai phép so sánh. Trước khi đo, chọn một dòng trong bảng để viết dự đoán.
+> Giao dịch viên phản ánh cuối ngày xem lịch sử chậm hơn buổi sáng. Nhưng buổi chiều họ cũng hay mở nhiều dòng hơn để đối soát. Em thử tách hai khả năng này ra giúp chị.
+
+### Phân tích đề bài
+
+Nếu vừa cho hệ thống hoạt động lâu hơn vừa tăng số dòng mỗi trang, bạn sẽ khó biết thay đổi nào đi cùng độ trễ. Hãy thử hai lần so sánh riêng. Một lần giữ nguyên số dòng, một lần giữ nguyên thời lượng.
+
+**Việc bạn sẽ tự làm được** — Lập hai bảng kết quả và nói rõ mỗi bảng trả lời câu hỏi nào. Chưa cần kết luận nguyên nhân kỹ thuật phía sau.
 
 | Câu hỏi | Thay đổi | Giữ ổn định | Theo dõi |
 |---|---|---|---|
@@ -13,9 +19,9 @@ Nếu vừa chạy lâu hơn vừa tăng số dòng trả về, khi API chậm b
 
 **Chuẩn bị** — Mở hai terminal ở `exercises/jmeter`. Một cửa sổ chạy server, cửa sổ kia chạy JMeter. Dùng bản cá nhân nếu muốn tự đổi chế độ. `normal` và `drift` là hai chế độ mô phỏng của Bank Lab, không phải tùy chọn JMeter.
 
-## 1. Soak rút gọn (30 phút)
+## 1. Cùng cách tra cứu, dùng lâu có chậm đi không? (Soak, 30 phút)
 
-Trên máy riêng, dừng server cũ rồi chạy `node bank.js normal`. Nếu dùng server lớp, người phụ trách đổi chế độ theo [hướng dẫn](../../exercises/jmeter/README.md). Giữ 4 thread, ramp 10 giây, tổng 600 giây. Ghi chế độ, uptime, thời điểm bắt đầu và số calls ban đầu.
+Trên máy riêng, dừng server cũ rồi chạy `node bank.js normal`. Nếu dùng server lớp, người phụ trách đổi chế độ theo [hướng dẫn](../../exercises/jmeter/README.md). Cho 4 người ảo bắt đầu dần trong 10 giây, chạy tổng 600 giây. Ghi chế độ, số giây máy chủ đã hoạt động (`uptimeSec`), giờ bắt đầu và số lượt đã gọi (`calls`).
 
 ```bash
 node run.js soak
@@ -28,11 +34,11 @@ Thay thư mục thật. Lặp với tiến trình mới `node bank.js drift` và
 
 **Vì sao chọn ba khoảng 60 giây?** Các khoảng dài bằng nhau giúp so cùng quy mô thời gian. Khoảng đầu bắt đầu sau ramp-up, khoảng cuối kết thúc trước khi dừng thread. Kiểm số mẫu trong từng khoảng vì cùng số giây vẫn có thể hoàn thành số việc khác nhau.
 
-- Mỗi phút ghi calls, rejected, rssMB từ `/stats` và CPU máy phát tải. RSS là bộ nhớ tiến trình đang chiếm trong RAM, có thể dao động theo cấp phát và thu gom rác.
+- Mỗi phút xem `/stats` và ghi ba số. `calls` là số lượt tra cứu hợp lệ gửi tới bước xử lý, `rejected` là số lượt bị từ chối do bận, `rssMB` là lượng bộ nhớ Bank Lab đang chiếm. Ghi thêm mức sử dụng bộ xử lý (CPU) của máy chạy JMeter để phát hiện khi chính máy này quá bận.
 - So p95 thành công, OK/s và lỗi của từng cửa sổ. Tiêu chí tập luyện là p95 cuối tăng không quá 20% so với đầu, không lỗi. Tính `(cuối / đầu - 1) × 100%`.
-- Nếu p95 tăng trong khi RSS đi ngang, giả thuyết “rò bộ nhớ” chưa có bằng chứng. Cần chuỗi số liệu heap, GC, pool và log tương ứng. Bài 10 phút minh họa cách đo. Kiểm thử qua nhiều giờ cần thời gian phù hợp chu kỳ nghiệp vụ và dung lượng lưu log.
+- Nếu p95 tăng trong khi RSS đi ngang, giả thuyết “rò bộ nhớ” chưa có bằng chứng. Hãy nhờ đội kỹ thuật đối chiếu lượng bộ nhớ sử dụng qua nhiều thời điểm và nhật ký ứng dụng. Bài 10 phút minh họa cách đo. Kiểm thử qua nhiều giờ cần thời gian phù hợp chu kỳ nghiệp vụ và dung lượng lưu log.
 
-## 2. Volume theo số dòng trả về (20 phút)
+## 2. So sánh trang 10 dòng và 1.000 dòng (Volume, 20 phút)
 
 Khởi động lại ở **normal**. Cả hai cấu hình giữ 4 thread, ramp 5 giây, tổng 60 giây. Chỉ đổi size.
 
@@ -45,15 +51,15 @@ So giây 10–55 mỗi lượt. Kiểm tra count và dòng đầu, dùng bài 02
 
 **Đọc kết quả** — `bytes` trong JTL là lượng dữ liệu nhận của từng sample. Received KB/sec là lượng nhận trên mỗi giây, phụ thuộc cả kích thước lẫn số lượt. Ví dụ, 10 phản hồi × 2 KB trong một giây cho 20 KB/s. Nếu chỉ còn 4 phản hồi × 8 KB, số lượt đã giảm dù băng thông tăng lên 32 KB/s.
 
-Ở đây API dựng mảng trong bộ nhớ, không truy vấn cơ sở dữ liệu. Muốn đo ảnh hưởng kích thước bảng, hãy dùng môi trường thử riêng với hai bộ dữ liệu đã chuẩn bị, ví dụ 10 nghìn và 1 triệu bản ghi. Giữ size, truy vấn, index, cache và tài nguyên tương đương. Ghi chính xác yếu tố đã đổi.
+Ở đây API dựng mảng trong bộ nhớ, không truy vấn cơ sở dữ liệu. Muốn đo ảnh hưởng kích thước bảng, hãy dùng môi trường thử riêng với hai bộ dữ liệu đã chuẩn bị, ví dụ 10 nghìn và 1 triệu bản ghi. Giữ nguyên số dòng mỗi trang và nhờ đội kỹ thuật giữ cách tìm dữ liệu, bộ nhớ đệm và cấu hình máy tương đương. Ghi chính xác yếu tố đã đổi.
 
-## 3. Kết luận (10 phút)
+## 3. Trả lời phản ánh của giao dịch viên (10 phút)
 
 Nộp bảng 2 chế độ × 3 cửa sổ và bảng 2 cỡ trang. Mỗi nhận định phải kèm một số đo, một giả thuyết và cách kiểm chứng tiếp. Đừng gộp hai phép thử để kết luận nguyên nhân.
 
 **Tự tạo lỗi** — Trên một bản sao chạy 1 vòng, đổi size sang 1001, quan sát mã 400. Loại lượt này khỏi bảng hiệu năng.
 
-**Hỏi AI** — “Đọc bảng đã ẩn danh. Kết luận nào về bộ nhớ hoặc database đang vượt quá bằng chứng?”
+**Gợi ý hỏi AI nếu cần** — “Đọc bảng đã ẩn danh. Kết luận nào về bộ nhớ hoặc database đang vượt quá bằng chứng?”
 
 ## Ghi nhớ sau bài 07
 

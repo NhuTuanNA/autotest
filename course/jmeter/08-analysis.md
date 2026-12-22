@@ -1,10 +1,18 @@
-# 08 · Từ JTL tới quyết định có bằng chứng
+# 08 · Vì sao báo cáo trung bình tốt mà khách vẫn phải chờ?
 
-**Ticket** — Dashboard hiển thị trung bình tốt, nhưng một số khách vẫn phàn nàn. Bạn có 60 phút để giải thích. [Mục lục](README.md) · [Ghi nhớ bài 08](#ghi-nhớ-sau-bài-08) · [Tra nhanh](notes.md)
+[Mục lục](README.md) · [Ghi nhớ cuối bài](#ghi-nhớ-sau-bài-08) · [Tra thuật ngữ](notes.md) · 60–75 phút
 
-## Bài này giúp bạn làm được gì?
+## Tình huống và yêu cầu kiểm thử
 
-Bạn đã có biểu đồ và file kết quả ở bài 04–07. Hôm nay hãy thử trả lời một câu hỏi cụ thể của trưởng nhóm bằng đúng nguồn dữ liệu. Cuối bài bạn cần giải thích được **vì sao một chỉ số đẹp vẫn có thể dẫn đến quyết định sai**.
+> Bộ phận chăm sóc khách hàng ghi nhận có người tra cứu rất lâu. Báo cáo lại cho thấy trung bình chỉ 135 mili giây. Em xem hai thông tin này có thể cùng đúng không, và có lượt nào trả sai dữ liệu không?
+
+### Phân tích đề bài
+
+Giống như đối soát giao dịch, chỉ nhìn con số tổng hợp sẽ khó phát hiện từng dòng bất thường. Bạn có sẵn 22 dòng kết quả giả lập. Hãy tách lượt chậm, lượt bị từ chối và lượt trả sai chủ tài khoản.
+
+**Việc bạn sẽ tự làm được** — Dùng số liệu trả lời hai câu hỏi trên bằng lời dễ hiểu. Sau đó chọn một trường hợp cần kiểm tra thêm, chỉ rõ phải xem bằng chứng nào.
+
+**Đọc báo cáo như đối soát sao kê** — Dashboard là bảng tổng hợp. JTL là tệp chi tiết từng lần gọi. Mỗi dòng có thời điểm, tên bước, thời gian xử lý và kết quả kiểm tra. Khi tổng hợp trông bình thường, hãy tìm các dòng bất thường trong tệp chi tiết.
 
 | Khi cần biết | Xem trước | Sau đó kiểm lại |
 |---|---|---|
@@ -21,7 +29,7 @@ Bạn đã có biểu đồ và file kết quả ở bài 04–07. Hôm nay hãy
 |---|---|---|
 | elapsed | Thời gian hoàn tất sample, ms | Coi như thời gian trang web hiển thị |
 | Latency / Connect | Đến phản hồi đầu tiên / thời gian kết nối | Cộng hai số này vào elapsed hoặc cho rằng connect luôn dương khi tái sử dụng kết nối |
-| p95, p99 | Phân vị 95, 99 của thời gian trong tập đã chọn | Lấy trung bình p95 nhiều lần chạy hoặc dùng vài mẫu để kết luận p99 |
+| p95, p99 | Với 100 lượt xếp từ nhanh đến chậm, xem thời gian của lượt thứ 95, 99 theo cách tính của bài | Lấy trung bình p95 nhiều lần chạy hoặc dùng vài mẫu để kết luận p99 |
 | success / responseCode | Kết quả gồm assertion / mã phản hồi | Đếm duy nhất 5xx là lỗi |
 | Throughput | Số sample trên đơn vị thời gian | Nhầm tổng request với giao dịch thành công |
 | grpThreads / allThreads | Thread đang hoạt động trong nhóm / toàn bài ở thời điểm lấy mẫu | Đồng nhất với số request thực sự đang được server xử lý |
@@ -48,7 +56,7 @@ Tìm p95, tỷ lệ lỗi và số request thành công/s ở cửa sổ đầu.
 
 </details>
 
-`summary.js` lấy mẫu theo thời điểm **bắt đầu** trong [từ, đến), gốc là timestamp sớm nhất. OK/s = số sample thành công chia độ dài cửa sổ. p95 chỉ lấy mẫu thành công, làm tròn hạng lên, không có mẫu thành công thì N/A. Dashboard có thể dùng tập mẫu, khoảng thời gian và cách tính phân vị khác. Ghi rõ cách tính trong báo cáo. Nếu thấy Window truncated, kiểm tra thời lượng trước khi kết luận.
+`summary.js` chọn theo thời điểm **bắt đầu** của từng lần gọi. Mốc 0 là lúc yêu cầu đầu tiên bắt đầu. Nhập 0 và 10 nghĩa là tính từ giây 0 đến ngay trước giây 10. OK/s = số sample thành công chia độ dài cửa sổ. p95 chỉ lấy mẫu thành công, làm tròn hạng lên, không có mẫu thành công thì N/A. Dashboard có thể dùng tập mẫu, khoảng thời gian và cách tính phân vị khác. Ghi rõ cách tính trong báo cáo. Nếu thấy Window truncated, kiểm tra thời lượng trước khi kết luận.
 
 ## 3. Điều tra một lượt thật (20 phút)
 
@@ -59,13 +67,15 @@ Mở JTL của lần chạy load bằng trình soạn thảo hoặc nhập file 
 | HTTP 200 nhưng success=false | Xem failureMessage. Chạy lại 1 thread, kiểm input, owner, JSON Path |
 | 401 ở History | So Session, token vừa extract và header gửi đi bằng dữ liệu giả |
 | 503 tăng, throughput đứng | So mức tăng rejected, peak, số thread thực. Kiểm giới hạn server rồi thử giảm tải |
-| Độ trễ cao cả hai nhãn | Kiểm CPU, RAM, GC máy phát tải, đường VPN và log server cùng thời điểm |
+| Độ trễ cao cả hai nhãn | Kiểm tra máy chạy JMeter có quá bận hoặc thiếu bộ nhớ không. Đối chiếu đường mạng và nhật ký máy chủ cùng thời điểm |
 | Lỗi chỉ xuất hiện gần cuối | Đối chiếu thời điểm hết dữ liệu, phiên hết hạn và tài nguyên. Lặp cùng điều kiện |
-| Ít mẫu hơn dự kiến | Kiểm loops, duration, CSV, lỗi Session, thời gian chờ, số thread thực |
+| Ít mẫu hơn dự kiến | Kiểm tra số vòng, thời lượng, danh sách khách, lỗi mở phiên, thời gian chờ và số người ảo thực tế |
 
 JTL mặc định không đủ nội dung để xem toàn bộ response. Dùng bản sao 1 người có View Results Tree để tái hiện. Không ghi token hoặc thông tin khách vào báo cáo.
 
-**Nộp bài** — Điền [phiếu](report.md) từ lượt load. Tách quan sát, giả thuyết và phép thử tiếp. **Hỏi AI** — “Hãy tìm mâu thuẫn giữa số mẫu, thời gian, tỷ lệ lỗi và kết luận của báo cáo ẩn danh này.”
+**Nộp bài** — Điền [phiếu](report.md) từ lượt load. Tách quan sát, giả thuyết và phép thử tiếp.
+
+**Gợi ý hỏi AI nếu cần** — “Hãy tìm mâu thuẫn giữa số mẫu, thời gian, tỷ lệ lỗi và kết luận của báo cáo ẩn danh này.”
 
 ## Ghi nhớ sau bài 08
 

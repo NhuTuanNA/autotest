@@ -1,10 +1,16 @@
-# 09 · Từ lab sang công việc dự án
+# 09 · Tự tạo kịch bản cho khách thay đổi số dòng lịch sử
 
-**Ticket** — QA lead giao một API mới, chưa có file JMX. Dùng 60–90 phút để tạo kịch bản có thể review. [Mục lục](README.md) · [Ghi nhớ bài 09](#ghi-nhớ-sau-bài-09) · [Tra nhanh](notes.md)
+[Mục lục](README.md) · [Ghi nhớ cuối bài](#ghi-nhớ-sau-bài-09) · [Tra thuật ngữ](notes.md) · 60–75 phút
 
-## Bài này giúp bạn làm được gì?
+## Tình huống và yêu cầu kiểm thử
 
-Ở bài 03, hai request đã đủ cho một lượt đọc. Nếu phải thêm mười API và đổi môi trường, sửa từng ô host hoặc header rất dễ sót. Hôm nay bạn sẽ chọn **cấu hình nào dùng chung, cấu hình nào chỉ dành cho một nhóm và cấu hình nào phải giữ riêng**.
+> Khách mở lịch sử và thấy 10 giao dịch. Khách chọn xem 50 giao dịch để đối chiếu thêm. Cả hai lần phải đúng tài khoản và khách không phải đăng nhập lại. Em chuẩn bị kịch bản này cho lần kiểm thử tới nhé.
+
+### Phân tích đề bài
+
+Một lượt sử dụng có ba bước. Mở phiên một lần, đọc 10 dòng rồi đọc 50 dòng. Hai lần đọc dùng cùng mã phiên, nhưng số dòng và giao dịch cuối cần kiểm lại khác nhau. Bạn phải quyết định cấu hình nào dùng chung và điều kiện nào đặt riêng.
+
+**Việc bạn sẽ tự làm được** — Tự tạo kịch bản từ trang trống. Cho hai người chạy hai vòng, giải thích vì sao có 12 lần gọi và kiểm xem khi đổi máy chủ có bước nào còn gọi máy cũ không.
 
 **Chuẩn bị** — Server Bank Lab, [CSV giả](../../exercises/jmeter/data/users.csv) và một Test Plan trống. Dùng `exercises/jmeter` làm thư mục làm việc. Phần chính vẫn chạy trên Bank Lab. Với dự án thật, bài này chỉ yêu cầu chuẩn bị kế hoạch cho môi trường thử trước phát hành (staging).
 
@@ -15,9 +21,9 @@
 | Transaction Controller | Cần thêm thời gian cho cả hành trình có nhiều bước | Đếm cả kết quả tổng và từng request như các HTTP riêng sẽ làm số lượt cao giả tạo |
 | HTTP Cookie Manager | Server trả cookie để duy trì phiên | Không tự tạo header Bearer thay cho token trong JSON của lab |
 
-## 1. Bài bắt buộc không dùng lời giải có sẵn (30 phút)
+## 1. Một lần đăng nhập, hai lần xem lịch sử (30 phút)
 
-Từ file trống, dựng luồng **mở phiên → đọc 10 giao dịch → đọc 50 giao dịch** cho cùng một khách. Login một lần mỗi vòng. Gắn tên cố định `01 Session`, `02 Page10`, `03 Page50`. Không đặt tên sampler theo mã khách, tránh hàng trăm dòng trong báo cáo.
+Từ file trống, dựng luồng **mở phiên → đọc 10 giao dịch → đọc 50 giao dịch** cho cùng một khách. Đăng nhập một lần trong mỗi vòng. Đặt tên cố định `01 Session`, `02 Page10`, `03 Page50`. Không đặt tên sampler theo mã khách, tránh hàng trăm dòng trong báo cáo.
 
 1. Đặt **Config Element → HTTP Request Defaults** dưới Test Plan, protocol http, host IP lab, port 18080, Connect Timeout 2000 ms và Response Timeout 3000 ms trong Advanced. Bỏ trống các trường tương ứng ở sampler để dùng giá trị chung.
    - **Connect Timeout** giới hạn thời gian chờ kết nối. **Response Timeout** giới hạn mỗi lần đợi phản hồi. Với dữ liệu chia nhiều phần, tổng thời gian vẫn có thể lớn hơn con số này.
@@ -29,22 +35,25 @@ Từ file trống, dựng luồng **mở phiên → đọc 10 giao dịch → đ
 
 **Tự kiểm tra phạm vi** — Mở View Results Tree ở lần chạy nhỏ. Trong tab Request, xác nhận Session có Content-Type, hai GET có Authorization và dùng đúng host. Với Page10 kiểm `$.items[9].id`, với Page50 kiểm `$.items[49].id`. Cả hai dùng cùng khách trong một vòng. Đặt timer dưới Read nghĩa là có hai lần chờ 300 ms cho mỗi vòng. Nếu chỉ muốn dừng giữa hai lần đọc, chuyển nó xuống Page50.
 
-## 2. Chuyển sang staging (20 phút)
+## 2. Chuẩn bị cho môi trường thử của dự án (20 phút)
 
 Lấy một request đã được duyệt từ Postman hoặc đặc tả API. Điền bảng trước khi xin lịch chạy tải:
 
 | Câu hỏi | Cần ghi |
 |---|---|
-| Chạy ở đâu, ai duyệt, ai dừng? | Host staging, khung giờ, giới hạn, liên hệ vận hành, điều kiện dừng |
+| Chạy ở đâu, ai duyệt, ai dừng? | Địa chỉ máy chủ thử nghiệm, khung giờ, giới hạn, người vận hành và điều kiện dừng |
 | Đầu vào là gì? | Method, path, query, header, JSON, tài khoản thử, quy trình tạo và dọn dữ liệu |
-| Phiên hoạt động ra sao? | Bearer động dùng extractor. Với phiên cookie, thêm HTTP Cookie Manager và kiểm thời điểm xóa cookie |
-| Traffic giống thực tế không? | Tỷ lệ luồng, tần suất, think time, cache, kích thước trang, retry |
+| Hệ thống nhận ra khách đã đăng nhập bằng cách nào? | Nếu dùng mã phiên như Bank Lab, xem bài 03. Nếu dùng cookie (thông tin máy chủ yêu cầu lưu và gửi lại), dùng HTTP Cookie Manager |
+| Cách dùng có giống khách thật không? | Tỷ lệ mỗi thao tác, số lượt trong một phút, thời gian nghỉ, số dòng mỗi trang, có thử lại khi lỗi không |
 | Tiêu chí là gì? | Ngưỡng từng API, cửa sổ đo, tỷ lệ thành công, thông lượng, yêu cầu đúng dữ liệu |
-| Quan sát được gì? | CPU, RAM, GC, DB pool, trace, error log, tài nguyên máy phát tải |
+| Cần đội kỹ thuật hỗ trợ gì? | Ai theo dõi tình trạng máy chủ, bộ nhớ, kết nối dữ liệu và nhật ký lỗi trong giờ thử? |
 
 Tạo JMX riêng cho dự án, dùng biến cho host và dữ liệu thử. So một lượt với Postman trước khi tăng tải. Loại token thật, cookie, mật khẩu và dữ liệu nhạy cảm khỏi Git, ảnh và file kết quả. Với thao tác ghi, xác định khóa chống trùng và dọn dữ liệu trước khi lặp. Công cụ `run.js` chỉ dành cho Bank Lab.
 
-## 3. Khi giao thức thay đổi (15 phút, mở rộng)
+<details>
+<summary>Đọc thêm khi dự án có dịch vụ khác ngoài Bank Lab (không bắt buộc)</summary>
+
+### Khi hệ thống dùng công nghệ khác
 
 | Đích | Thành phần và bài thử một lượt | Xác minh |
 |---|---|---|
@@ -54,7 +63,11 @@ Tạo JMX riêng cho dự án, dùng biến cho host và dữ liệu thử. So m
 
 Các bài mở rộng cần hệ thống riêng của dự án. Simulator chỉ cung cấp HTTP.
 
-**Nộp bài** — JMX tự viết, 12 sample và bảng staging. **Hỏi AI** — “Hãy review phạm vi cookie, token và timer của cây test này, sau đó đặt 3 câu hỏi về tính đại diện của dữ liệu.”
+</details>
+
+**Nộp bài** — Tệp kịch bản tự viết, kết quả 12 lần gọi và bảng chuẩn bị cho môi trường thử.
+
+**Gợi ý hỏi AI nếu cần** — “Hãy review phạm vi cookie, token và timer của cây test này, sau đó đặt 3 câu hỏi về tính đại diện của dữ liệu.”
 
 ## Ghi nhớ sau bài 09
 
