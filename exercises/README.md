@@ -1,11 +1,14 @@
 # Exercises
 
-Thư mục bài tập thực hành cho giáo trình 14 buổi.
+Thư mục bài tập thực hành cho giáo trình chính và các khóa mở rộng.
+
+**[Bank Lab và test plan JMeter](jmeter/README.md)** · [Khóa JMeter OJT](../course/jmeter/README.md)
 
 ## Cấu trúc
 
 ```text
 exercises/
+├── jmeter/
 ├── javascript/
 │   ├── session-06/
 │   └── session-07/

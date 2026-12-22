@@ -12,6 +12,10 @@ Thay vì học lập trình nhiều tuần rồi mới bắt đầu automation.
 
 ---
 
+## Khóa thực hành JMeter
+
+**[JMeter OJT — 10 buổi kiểm thử hiệu năng API](course/jmeter/README.md)** dành cho manual tester. Có thể học sau Buổi 05 hoặc nối tiếp Buổi 16. Tự dựng kịch bản, đo tải, kiểm tra phục hồi và lập báo cáo phát hành trên [Bank Lab](exercises/jmeter/README.md) chạy local hoặc qua LAN/VPN riêng.
+
 ## Bắt đầu từ đâu?
 
 Nếu học trên **Windows**, làm theo đúng thứ tự:
@@ -103,8 +107,11 @@ autotest/
 ├── course/
 │   ├── 00-learning-method.md
 │   ├── ...
-│   └── 15-next-steps.md
+│   ├── 15-next-steps.md
+│   ├── 16-postman-api-automation.md
+│   └── jmeter/
 ├── exercises/
+│   ├── jmeter/
 │   ├── javascript/
 │   │   ├── session-06/
 │   │   └── session-07/
