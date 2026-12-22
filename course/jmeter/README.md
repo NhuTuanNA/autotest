@@ -1,10 +1,32 @@
-# JMeter OJT · Kiểm thử hiệu năng API ngân hàng
+# JMeter OJT · Từ một request đến quyết định phát hành
 
-**Ticket QA-17** — Sau khi đổi cách truy vấn lịch sử giao dịch, đội sản phẩm hỏi liệu bản mới còn đáp ứng giờ cao điểm. Bạn phải chứng minh dữ liệu trả về đúng, dựng tải theo hành vi khách hàng và đưa khuyến nghị phát hành có số liệu.
+Bạn đang kiểm thử chức năng **xem lịch sử giao dịch**. Đội phát triển vừa thay đổi cách lấy dữ liệu. Trước khi phát hành, bạn cần trả lời ba câu hỏi. Khách có thấy đúng giao dịch của mình? Giờ cao điểm có còn đọc được đủ nhanh? Nếu chậm, bạn có bằng chứng nào để nhóm khác kiểm tra lại?
+
+**[Bắt đầu bài 01](01-setup.md)** · [Ghi chú tra nhanh](notes.md) · [Bộ lab](../../exercises/jmeter/README.md) · [Phiếu báo cáo](report.md)
+
+## Mỗi bài giúp bạn tự làm được gì?
+
+| Bài | Câu hỏi cần trả lời | Sau buổi học bạn tự làm được |
+|---|---|---|
+| [01 · Gửi và đọc request](01-setup.md) | API không phản hồi hay mình gọi nhầm địa chỉ? | Dựng GET, kiểm URL, phân biệt 404 với lỗi kết nối và dự đoán số lần gọi |
+| [02 · Assertion](02-functional.md) | HTTP 200 có chắc là đúng? Khi nào 400 lại là PASS? | Chọn phép kiểm mã, trường và giá trị. Viết 5 ca biên và ca lỗi |
+| [03 · Dữ liệu và phiên](03-flow.md) | Làm sao để mỗi khách đọc đúng lịch sử của mình? | Đọc CSV, lấy token, truyền sang request sau và tìm nguyên nhân 401 |
+| [04 · Mô hình tải](04-workload.md) | Một nghìn tài khoản có nghĩa là một nghìn người cùng thao tác? | Hỏi đúng số liệu, chạy smoke và baseline, giải thích vì sao đổi thời gian nghỉ làm thay đổi số lượt |
+| [05 · Khả năng đáp ứng](05-load.md) | Tải hiện tại có đạt? Đã chứng minh được đến mức nào? | Tính lỗi, p95, số lượt thành công mỗi giây và xác định khoảng tải cần thử tiếp |
+| [06 · Đột biến và tranh chấp](06-spike.md) | Sau cao điểm hệ thống có hồi phục? Voucher có bị cấp hai lần? | Tạo ba pha tải, đo thời gian phục hồi và kiểm quy tắc chung của 5 request |
+| [07 · Độ bền và dữ liệu](07-soak.md) | Chậm vì chạy lâu hay vì trang lớn hơn? | Tách hai thí nghiệm, giữ các yếu tố còn lại ổn định và so số liệu |
+| [08 · Đọc kết quả](08-analysis.md) | Vì sao thời gian trung bình tốt mà khách vẫn phàn nàn? | Đọc JTL, tìm lỗi ẩn trong HTTP 200 và chọn bước xác minh tiếp |
+| [09 · Tự dựng bài kiểm thử](09-transfer.md) | Thêm API và đổi môi trường thì cấu hình ở đâu? | Tổ chức cấu hình chung, kiểm phạm vi header, tự dựng luồng 3 request |
+| [10 · Đánh giá bản phát hành](10-project.md) | Bản mới đạt ngưỡng nhưng chậm hơn bản cũ, có nên phát hành? | So A/B, đưa khuyến nghị có giới hạn và viết ticket có thể tái hiện |
+
+## Cách học trong 60–90 phút
+
+1. Đọc tình huống và viết một câu dự đoán trước khi chạy. Ví dụ “Nếu đổi Loop Count từ 1 thành 3, tôi sẽ thấy ba dòng cùng tên thread”.
+2. Chỉ đổi một yếu tố. Ghi lại đầu vào, kỳ vọng, kết quả thực tế và chỗ trong JMeter giúp bạn xác minh.
+3. Mở phần đáp án sau khi đã thử. Nếu kết quả khác, tìm lý do trước khi sửa.
+4. Đọc **Ghi nhớ** ở cuối bài, đóng hướng dẫn rồi tự làm câu kiểm tra. Chỉ chuyển bài khi giải thích được lựa chọn của mình.
 
 Dành cho manual tester. Cần biết mở terminal, đọc JSON và HTTP cơ bản. Nếu mới hoàn toàn, đọc [Postman 01](../postman/01-api-http.md) và [Postman 04](../postman/04-postman-assertion.md). Có thể học độc lập với Playwright. [Postman 07](../postman/07-postman-api-automation.md) giúp bạn nhìn ra cách nối request tương tự Postman. Không cần viết Java.
-
-**Bắt đầu** → [Bài 01](01-setup.md) · [Bộ lab và cách chạy server](../../exercises/jmeter/README.md) · [Phiếu bàn giao](report.md)
 
 ## Bank Lab của lớp
 
@@ -32,23 +54,6 @@ Performance testing là tên chung cho việc đánh giá thời gian đáp ứn
 | Bản mới chậm hơn bản cũ bao nhiêu? | Performance regression | So A/B với cùng kịch bản, dữ liệu, máy và cửa sổ đo |
 
 JMeter gửi request ở tầng giao thức. Dùng Playwright khi cần kiểm tra DOM, thao tác và kết quả hiển thị. JMeter còn có sampler cho SOAP, JDBC, JMS, FTP và TCP. [Phần mở rộng](09-transfer.md) hướng dẫn cách chuyển sang dự án khác. Lab chính dùng HTTP/JSON.
-
-## Lộ trình 10 buổi
-
-Mỗi buổi khoảng 60–90 phút. Thực hành trước khi xem lời giải. Mỗi lần nộp bài cần kèm một lỗi đã chủ động tạo, bằng chứng và cách sửa. Chỉ gây lỗi trên lab riêng.
-
-| Bài | Thực hành | Đầu ra cần review |
-|---|---|---|
-| [01](01-setup.md) | Cài công cụ, gọi API đầu tiên | 1 mẫu Health thành công |
-| [02](02-functional.md) | Assertion, positive, negative, boundary | Bảng expected/actual, một lỗi HTTP 200 |
-| [03](03-flow.md) | CSV, POST, token, JSON Extractor | JMX tự dựng chạy 3 khách |
-| [04](04-workload.md) | Từ yêu cầu đến mô hình tải và CLI | Smoke, baseline, JTL và dashboard |
-| [05](05-load.md) | Load, stress, capacity | Bảng mức tải và khoảng giới hạn |
-| [06](06-spike.md) | Spike, recovery, concurrency | Biểu đồ ba pha và bằng chứng voucher |
-| [07](07-soak.md) | Soak, volume | So xu hướng và kích thước phản hồi |
-| [08](08-analysis.md) | Đọc kết quả, khoanh vùng lỗi | Báo cáo có thể kiểm tra lại |
-| [09](09-transfer.md) | Tự chuyển một API khác sang JMeter | Kế hoạch chạy trên staging |
-| [10](10-project.md) | Nhận ticket, đánh giá A/B, bảo vệ kết luận | Bộ bàn giao cho QA lead |
 
 **Quy tắc chạy** — Dùng dữ liệu giả, môi trường được phép, thống nhất giới hạn và người có quyền dừng. API công cộng ở bài Postman chỉ dùng luyện chức năng. Tuyệt đối không chạy tải lên đó. Không gửi JTL, token hoặc log thật cho AI.
 

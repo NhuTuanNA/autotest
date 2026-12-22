@@ -1,6 +1,17 @@
 # 07 · Đo độ bền và ảnh hưởng của lượng dữ liệu
 
-**Ticket** — “Đầu ca tra cứu nhanh, cuối ca chậm. Có phải do lịch sử quá dài?” Tách thời gian chạy khỏi kích thước trang. [Mục lục](README.md)
+**Ticket** — “Đầu ca tra cứu nhanh, cuối ca chậm. Có phải do lịch sử quá dài?” Tách thời gian chạy khỏi kích thước trang. [Mục lục](README.md) · [Ghi nhớ bài 07](#ghi-nhớ-sau-bài-07) · [Tra nhanh](notes.md)
+
+## Bài này giúp bạn làm được gì?
+
+Nếu vừa chạy lâu hơn vừa tăng số dòng trả về, khi API chậm bạn khó biết yếu tố nào góp phần. Hãy thiết kế hai phép so sánh. Trước khi đo, chọn một dòng trong bảng để viết dự đoán.
+
+| Câu hỏi | Thay đổi | Giữ ổn định | Theo dõi |
+|---|---|---|---|
+| Sau nhiều lượt, cùng một thao tác có chậm đi? | So đầu, giữa, cuối của từng lần chạy dài | 4 thread, size 10, cùng nhịp nghỉ | p95, lỗi, OK/s, bộ nhớ |
+| Mỗi trang lớn hơn có làm chậm thao tác? | Chỉ đổi size 10 → 1.000 | Cùng chế độ normal, 4 thread, 60 giây | bytes mỗi phản hồi, p95, OK/s |
+
+**Chuẩn bị** — Mở hai terminal ở `exercises/jmeter`. Một cửa sổ chạy server, cửa sổ kia chạy JMeter. Dùng bản cá nhân nếu muốn tự đổi chế độ. `normal` và `drift` là hai chế độ mô phỏng của Bank Lab, không phải tùy chọn JMeter.
 
 ## 1. Soak rút gọn (30 phút)
 
@@ -14,6 +25,8 @@ node summary.js results/soak-123/samples.jtl 530 590
 ```
 
 Thay thư mục thật. Lặp với tiến trình mới `node bank.js drift` và cùng tham số. Chế độ drift cố ý tăng thời gian chờ sau mỗi 100 lượt History, tối đa cộng 500 ms. Không tái sử dụng tiến trình đã chạy drift cho lượt so sánh tiếp theo.
+
+**Vì sao chọn ba khoảng 60 giây?** Các khoảng dài bằng nhau giúp so cùng quy mô thời gian. Khoảng đầu bắt đầu sau ramp-up, khoảng cuối kết thúc trước khi dừng thread. Kiểm số mẫu trong từng khoảng vì cùng số giây vẫn có thể hoàn thành số việc khác nhau.
 
 - Mỗi phút ghi calls, rejected, rssMB từ `/stats` và CPU máy phát tải. RSS là bộ nhớ tiến trình đang chiếm trong RAM, có thể dao động theo cấp phát và thu gom rác.
 - So p95 thành công, OK/s và lỗi của từng cửa sổ. Tiêu chí tập luyện là p95 cuối tăng không quá 20% so với đầu, không lỗi. Tính `(cuối / đầu - 1) × 100%`.
@@ -30,6 +43,8 @@ node run.js large
 
 So giây 10–55 mỗi lượt. Kiểm tra count và dòng đầu, dùng bài 02 để xác nhận dòng cuối. Quan sát cột **Received KB/sec**, bytes trong JTL, p95, OK/s. Thử đảo thứ tự large rồi small để xem hiệu ứng chạy trước. Giải thích vì sao bytes/request có thể tăng nhưng số request/s giảm.
 
+**Đọc kết quả** — `bytes` trong JTL là lượng dữ liệu nhận của từng sample. Received KB/sec là lượng nhận trên mỗi giây, phụ thuộc cả kích thước lẫn số lượt. Ví dụ, 10 phản hồi × 2 KB trong một giây cho 20 KB/s. Nếu chỉ còn 4 phản hồi × 8 KB, số lượt đã giảm dù băng thông tăng lên 32 KB/s.
+
 Ở đây API dựng mảng trong bộ nhớ, không truy vấn cơ sở dữ liệu. Muốn đo ảnh hưởng kích thước bảng, hãy dùng môi trường thử riêng với hai bộ dữ liệu đã chuẩn bị, ví dụ 10 nghìn và 1 triệu bản ghi. Giữ size, truy vấn, index, cache và tài nguyên tương đương. Ghi chính xác yếu tố đã đổi.
 
 ## 3. Kết luận (10 phút)
@@ -39,5 +54,19 @@ Nộp bảng 2 chế độ × 3 cửa sổ và bảng 2 cỡ trang. Mỗi nhận
 **Tự tạo lỗi** — Trên một bản sao chạy 1 vòng, đổi size sang 1001, quan sát mã 400. Loại lượt này khỏi bảng hiệu năng.
 
 **Hỏi AI** — “Đọc bảng đã ẩn danh. Kết luận nào về bộ nhớ hoặc database đang vượt quá bằng chứng?”
+
+## Ghi nhớ sau bài 07
+
+- Soak giúp tìm xu hướng qua thời gian. Volume ở đây kiểm ảnh hưởng của độ lớn phản hồi. Đừng dùng phép thử này để kết luận về dung lượng database.
+- Ở chế độ drift, độ trễ tăng theo số lượt gọi. Nếu server đã chạy từ trước, trạng thái ban đầu có thể làm sai phép so sánh.
+
+**Tự kiểm** — p95 tăng từ 100 lên 124 ms, không có lỗi, RSS tăng rồi giảm. Có đạt tiêu chí lab không? Có đủ bằng chứng kết luận rò bộ nhớ không?
+
+<details>
+<summary>Đáp án</summary>
+
+p95 tăng 24%, vượt mức 20% của bài. Chưa thể kết luận rò bộ nhớ. Hãy so với normal, đối chiếu thời điểm, số lượt và dữ liệu bộ nhớ qua nhiều chu kỳ.
+
+</details>
 
 [Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html) · [Bài 08 →](08-analysis.md)

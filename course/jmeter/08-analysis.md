@@ -1,6 +1,19 @@
 # 08 · Từ JTL tới quyết định có bằng chứng
 
-**Ticket** — Dashboard hiển thị trung bình tốt, nhưng một số khách vẫn phàn nàn. Bạn có 60 phút để giải thích. [Mục lục](README.md)
+**Ticket** — Dashboard hiển thị trung bình tốt, nhưng một số khách vẫn phàn nàn. Bạn có 60 phút để giải thích. [Mục lục](README.md) · [Ghi nhớ bài 08](#ghi-nhớ-sau-bài-08) · [Tra nhanh](notes.md)
+
+## Bài này giúp bạn làm được gì?
+
+Bạn đã có biểu đồ và file kết quả ở bài 04–07. Hôm nay hãy thử trả lời một câu hỏi cụ thể của trưởng nhóm bằng đúng nguồn dữ liệu. Cuối bài bạn cần giải thích được **vì sao một chỉ số đẹp vẫn có thể dẫn đến quyết định sai**.
+
+| Khi cần biết | Xem trước | Sau đó kiểm lại |
+|---|---|---|
+| Đã tạo đủ tải chưa? | Active Threads Over Time | Đúng thời điểm, đủ thread và đủ lâu không? |
+| API nào chậm? | Statistics theo nhãn | Chọn đúng giai đoạn trong JTL. Có trộn Session nhanh với History chậm không? |
+| Vì sao lỗi? | Errors và cột failureMessage | So mã phản hồi, kết quả assertion và đầu vào của lượt lỗi |
+| Có nên báo lỗi server? | Request, response và quy tắc mong đợi | Thử tái hiện với một khách, rồi đối chiếu log hai phía |
+
+**Chuẩn bị** — Phần 2 chỉ cần Node.js và file mẫu, có thể làm trước nếu chưa chạy tải. Phần 3 dùng kết quả thật từ bài 05. Các lệnh chạy tại `exercises/jmeter`.
 
 ## 1. Đọc chỉ số theo đúng mẫu (15 phút)
 
@@ -18,6 +31,8 @@ Trong Dashboard, xem **Statistics** theo nhãn → **Errors** → **Active Threa
 ## 2. Bài tập không cần server (15 phút)
 
 Dùng [22 mẫu giả lập](../../exercises/jmeter/data/review.csv) có các cột tối thiểu để đọc bằng công cụ của lab. Đây là dữ liệu bài tập, không phải file JTL đầy đủ để dựng HTML. Hãy đoán kết quả trước khi chạy.
+
+**Thử đọc trước khi nhờ công cụ tính** — Mở CSV trong trình soạn thảo. Nhìn hai dòng cuối. Dòng nào cho biết server từ chối? Dòng nào cho biết JMeter bác bỏ nội dung? Gạch chân cột chứng minh điều đó. Sau đó chạy hai lệnh sau. Hai số 0 và 10 chọn các mẫu bắt đầu trong 10 giây đầu. Bỏ hai số đó để đọc toàn bộ.
 
 ```bash
 node summary.js data/review.csv 0 10
@@ -37,6 +52,8 @@ Tìm p95, tỷ lệ lỗi và số request thành công/s ở cửa sổ đầu.
 
 ## 3. Điều tra một lượt thật (20 phút)
 
+Mở JTL của lần chạy load bằng trình soạn thảo hoặc nhập file dạng CSV vào bảng tính. Lọc nhãn 02 History. Tìm mẫu lỗi đầu tiên, hoặc mẫu chậm nhất nếu không có lỗi. Ghi mốc thời gian, tên thread và mã. Mở dashboard cùng lượt, xem lúc đó nhóm đang khởi động hay đã đủ tải. Từ bảng dưới đây, chọn **một** bước xác minh tiếp theo và giải thích vì sao chọn bước đó.
+
 | Dấu hiệu | Bước xác minh tiếp |
 |---|---|
 | HTTP 200 nhưng success=false | Xem failureMessage. Chạy lại 1 thread, kiểm input, owner, JSON Path |
@@ -49,5 +66,19 @@ Tìm p95, tỷ lệ lỗi và số request thành công/s ở cửa sổ đầu.
 JTL mặc định không đủ nội dung để xem toàn bộ response. Dùng bản sao 1 người có View Results Tree để tái hiện. Không ghi token hoặc thông tin khách vào báo cáo.
 
 **Nộp bài** — Điền [phiếu](report.md) từ lượt load. Tách quan sát, giả thuyết và phép thử tiếp. **Hỏi AI** — “Hãy tìm mâu thuẫn giữa số mẫu, thời gian, tỷ lệ lỗi và kết luận của báo cáo ẩn danh này.”
+
+## Ghi nhớ sau bài 08
+
+- Trước khi so hai số, xác nhận chúng cùng nhãn, đơn vị, khoảng thời gian và cách lọc mẫu.
+- Với một lỗi, hãy viết ba dòng tách biệt. “Tôi quan sát được gì?”, “Tôi nghi ngờ điều gì?”, “Tôi sẽ kiểm chứng bằng cách nào?”.
+
+**Tự kiểm** — Từ hai dòng cuối của CSV, đồng nghiệp kết luận “chỉ có một lỗi vì thấy một HTTP 503”. Hãy sửa câu đó.
+
+<details>
+<summary>Ví dụ một câu trả lời có bằng chứng</summary>
+
+“Trong 22 mẫu History có hai mẫu thất bại. Một mẫu bị từ chối với 503. Mẫu còn lại trả 200 nhưng assertion mong đợi demo01 và nhận demo02. Cần đối chiếu phiên khách gửi đi trước khi xác định nguyên nhân.”
+
+</details>
 
 [Dashboard Apache](https://jmeter.apache.org/usermanual/generating-dashboard.html) · [Bài 09 →](09-transfer.md)
